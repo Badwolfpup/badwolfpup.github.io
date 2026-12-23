@@ -21,8 +21,8 @@ a{color:inherit}
 .topp a{text-decoration:none}
 .topp nav a{padding:.6rem 0 .6rem 1.4rem;display:inline-block}
 .topp nav a:hover{text-decoration:underline;text-underline-offset:.3em}
-.ord{padding-top:clamp(2rem,9vh,6.5rem)}
-.ord h1{font-size:clamp(2.9rem,8.6vw,7.4rem);max-width:12ch;line-height:.95;letter-spacing:-.04em}
+.ord{padding-block:clamp(2rem,7vh,6rem) 4rem}
+.ord h1{font-size:clamp(2.9rem,min(8.6vw,13.5vh),7.4rem);max-width:12ch;line-height:.95;letter-spacing:-.04em}
 .ord p{max-width:33rem;margin-top:1.6rem;font-size:clamp(1.1rem,1.6vw,1.3rem);color:#d5dcff;line-height:1.5}
 .knapp{display:inline-block;background:var(--eld);color:#1a0b02;font-weight:700;text-decoration:none;padding:.85rem 1.4rem;border-radius:.5rem;margin-top:1.8rem;transition:background .15s}
 .knapp:hover{background:#ff8a55}
