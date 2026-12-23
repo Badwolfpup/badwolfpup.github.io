@@ -1,12 +1,12 @@
 const stora = PROJEKT.filter((p) => p.stor);
 const p = stora.find((x) => x.slug === new URLSearchParams(location.search).get("p"));
 const sida = document.getElementById("sida");
-const topp = `<div class="topp"><a href="index.html"><b>Badwolfpup</b></a><nav><a href="index.html#projekt">Alla projekt</a></nav></div>`;
+const topp = `<div class="topp"><a href="index.html"><b>Adam Folke</b></a><nav><a href="index.html#projekt">Alla projekt</a></nav></div>`;
 
 if (!p) {
   sida.innerHTML = `<main class="inre">${topp}<h1>Projektet finns inte.</h1><p><a href="index.html#projekt">Se alla projekt</a></p></main>`;
 } else {
-  document.title = `${p.namn} – Badwolfpup`;
+  document.title = `${p.namn} – Adam Folke`;
   const nasta = stora[(stora.indexOf(p) + 1) % stora.length];
   const media = p.youtube
     ? `<div class="yt"><iframe src="https://www.youtube-nocookie.com/embed/${p.youtube}" title="Film om ${p.namn}" allowfullscreen loading="lazy"></iframe></div>`
