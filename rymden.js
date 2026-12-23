@@ -1,4 +1,4 @@
-// Startsidans rymd: Space Hunts egna sprites. Skeppet följer pekaren och skjuter av sig självt.
+// The start page's space: Space Hunt's own sprites. The ship follows the pointer and fires by itself.
 (() => {
   const hero = document.getElementById("hero"), c = hero.querySelector("canvas"), g = c.getContext("2d"), poang = document.getElementById("poang");
   const lugn = matchMedia("(prefers-reduced-motion:reduce)").matches;
@@ -14,7 +14,7 @@
     stjarnor = Array.from({ length: Math.round(b * h / 7000) }, () => ({ x: Math.random() * b, y: Math.random() * h, d: .3 + Math.random() }));
     x = mx = b * .76; y = my = h * .8;
   }
-  // Varje spritefil är en rad kvadratiska rutor.
+  // Each sprite file is one row of square frames.
   function ruta(img, n, px, py, s, upp) {
     if (!img.complete || !img.naturalWidth) return;
     const q = img.naturalHeight, antal = Math.max(1, Math.round(img.naturalWidth / q));
@@ -46,7 +46,7 @@
     for (const f of fiender) { f.y += f.v * dt; f.x += Math.sin(t / 600 + f.f) * .6; }
     for (const f of fiender) for (const s of skott) if (!f.dod && !s.dod && Math.abs(f.x - s.x) < 34 && Math.abs(f.y - s.y) < 34) {
       f.dod = s.dod = true; smallar.push({ x: f.x, y: f.y, t: 0 });
-      if (styrd) poang.textContent = `Träffar: ${++traffar}`;
+      if (styrd) poang.textContent = `Hits: ${++traffar}`;
     }
     for (const e of smallar) e.t += dt;
     const n = small.naturalHeight ? Math.round(small.naturalWidth / small.naturalHeight) : 18;

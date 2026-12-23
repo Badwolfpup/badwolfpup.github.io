@@ -10,7 +10,7 @@ a{color:inherit}
 :focus-visible{outline:3px solid var(--eld);outline-offset:3px;border-radius:4px}
 .inre{max-width:84rem;margin:auto;padding-inline:var(--kant)}
 
-/* Hjälten: spelbar rymd */
+/* Hero: playable space */
 .hero{position:relative;min-height:min(92svh,56rem);display:flex;flex-direction:column;color:#fff;overflow:hidden;
   background:radial-gradient(90rem 40rem at 85% 115%,#2d4bd0 0,#16205e 40%,transparent 72%),var(--natt)}
 .hero canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y}
@@ -28,7 +28,7 @@ a{color:inherit}
 .knapp:hover{background:#ff8a55}
 .poang{position:absolute;right:var(--kant);bottom:1.2rem;pointer-events:none;color:#b9c4ff;font-size:.95rem;font-variant-numeric:tabular-nums}
 
-/* Listan */
+/* The list */
 .lista{padding-block:clamp(3.5rem,8vw,6.5rem) 3rem}
 .listtopp{display:flex;flex-wrap:wrap;gap:1.4rem 3rem;justify-content:space-between;align-items:end;margin-bottom:2rem}
 h2{font-size:clamp(2rem,4.2vw,3.4rem)}
@@ -50,7 +50,7 @@ h2{font-size:clamp(2rem,4.2vw,3.4rem)}
 .kort>a:hover .omslag>*{transform:scale(1.03)}
 .pixlar{image-rendering:pixelated}
 
-/* Mindre projekt */
+/* Smaller projects */
 .mindre{padding-bottom:clamp(3.5rem,8vw,6.5rem)}
 .mindre h2{font-size:clamp(1.5rem,2.6vw,2.1rem);margin-bottom:1rem}
 .mindre ul{list-style:none;margin:0;padding:0;border-top:1.5px solid var(--linje)}
@@ -62,7 +62,7 @@ footer{background:var(--natt);color:#fff;padding-block:clamp(3rem,6vw,5rem)}
 footer .inre{display:flex;flex-wrap:wrap;gap:1.5rem;justify-content:space-between;align-items:center}
 footer .knapp{margin:0}
 
-/* Projektsidan */
+/* Project page */
 .phuvud{background:var(--f);color:var(--t);padding-bottom:clamp(2rem,5vw,4rem)}
 .phuvud h1{font-size:clamp(2.8rem,8vw,6.6rem);letter-spacing:-.04em;line-height:.95;margin-top:clamp(1.5rem,5vw,4rem)}
 .phuvud .ingress{font-size:clamp(1.2rem,2.2vw,1.65rem);max-width:32ch;line-height:1.35;margin-top:1.2rem}
@@ -101,7 +101,7 @@ figcaption,.not{color:var(--dis);font-size:1rem;margin-top:.6rem}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
 
-/* Mobil */
+/* Phones */
 .phuvud .stor video{height:auto;aspect-ratio:16/9}
 .phuvud h1{overflow-wrap:break-word}
 .topp a{padding-block:.6rem}
@@ -111,7 +111,7 @@ figcaption,.not{color:var(--dis);font-size:1rem;margin-top:.6rem}
   .filter{gap:.4rem}
   .filter button{padding-inline:.7rem}
   .mindre li a{display:inline-block;padding:.6rem .5rem;margin:-.6rem 0}
-  /* Skärmbilder beskärs så att de går att läsa, ett tryck öppnar hela bilden */
+  /* Screenshots are cropped so they can be read, a tap opens the whole picture */
   .omslag{height:68vw}
   .bilder .skarm,.stor .skarm{aspect-ratio:1/1;object-fit:cover;object-position:50% 0}
   .omslag .skarm.vanster,.bilder .skarm.vanster,.stor .skarm.vanster{object-position:6% 0}

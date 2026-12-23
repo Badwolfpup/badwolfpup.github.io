@@ -1,9 +1,9 @@
 # Portfolio
 
-Sidan på https://badwolfpup.github.io/. Ren HTML, CSS och JavaScript utan byggsteg: det som pushas till `main` publiceras.
+The site at https://badwolfpup.github.io/. Plain HTML, CSS and JavaScript with no build step: what is pushed to `main` is published.
 
-- **Lägga till eller ändra projekt:** `projects.js`. Överst i filen står vad varje fält betyder.
-- **Bilder och film:** lägg dem i `media/`. En YouTube-film läggs in med fältet `youtube`.
-- **Rymden på startsidan:** `rymden.js`.
+- **Add or change a project:** `projects.js`. The top of the file explains each field.
+- **Pictures and film:** put them in `media/`. A YouTube video is added with the `youtube` field.
+- **The space scene on the start page:** `rymden.js`.
 
-Bilderna från kursadministrationen visar bara påhittade personer.
+The pictures from the course admin system only show made-up people.
