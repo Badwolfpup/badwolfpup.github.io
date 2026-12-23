@@ -1,0 +1,26 @@
+const kort = document.getElementById("kort"), mindre = document.getElementById("mindre"), filter = document.getElementById("filter");
+
+function visa(typ) {
+  const val = PROJEKT.filter((p) => !typ || p.typer.includes(typ));
+  kort.classList.toggle("filtrerad", !!typ);
+  kort.innerHTML = val.filter((p) => p.stor).map((p) =>
+    `<a href="projekt.html?p=${p.slug}" style="--f:${p.farg};--t:${p.text}"><div class="omslag">${omslag(p)}</div>
+     <div class="txt"><h3>${p.namn}</h3><p>${p.kort}</p><span class="typ">${typrad(p)}</span></div></a>`).join("");
+  const sma = val.filter((p) => !p.stor);
+  mindre.hidden = !sma.length;
+  mindre.querySelector("ul").innerHTML = sma.map((p) =>
+    `<li><h3>${p.namn}</h3><span>${p.kort}</span><span><small>${p.teknik.join(", ")}</small> ${p.repo ? `<a href="${p.repo}" aria-label="Koden till ${p.namn}">Kod</a>` : ""}</span></li>`).join("");
+  for (const b of filter.children) b.setAttribute("aria-pressed", String(b.dataset.typ === (typ || "")));
+}
+
+filter.innerHTML = [["", "Alla"], ...TYPER].map(([t, n]) => `<button type="button" data-typ="${t}">${n}</button>`).join("");
+filter.addEventListener("click", (e) => {
+  const b = e.target.closest("button");
+  if (!b) return;
+  // Filtret ligger i adressen, så att en filtrerad lista går att länka till.
+  history.replaceState(null, "", b.dataset.typ ? `?typ=${b.dataset.typ}#projekt` : location.pathname);
+  visa(b.dataset.typ);
+});
+const start = new URLSearchParams(location.search).get("typ");
+visa(TYPNAMN[start] ? start : "");
+if (location.hash === "#projekt") document.getElementById("projekt").scrollIntoView();

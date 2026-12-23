@@ -1,0 +1,102 @@
+@font-face{font-family:"Familjen Grotesk";src:url(fonts/familjen-grotesk.woff2) format("woff2");font-weight:400 700;font-display:swap}
+:root{--natt:#0a1030;--papper:#f3f5fa;--black:#141a33;--dis:#59617d;--linje:#d3d9e8;--eld:#ff6a2b;--bla:#2347d9;--kant:clamp(1.1rem,4vw,4rem)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--papper);color:var(--black);font:400 1.125rem/1.6 "Familjen Grotesk",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+img,video{display:block;max-width:100%}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{line-height:1.05;letter-spacing:-.025em;text-wrap:balance;font-weight:700}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--eld);outline-offset:3px;border-radius:4px}
+.inre{max-width:84rem;margin:auto;padding-inline:var(--kant)}
+
+/* Hjälten: spelbar rymd */
+.hero{position:relative;min-height:min(92svh,56rem);display:flex;flex-direction:column;color:#fff;overflow:hidden;
+  background:radial-gradient(90rem 40rem at 85% 115%,#2d4bd0 0,#16205e 40%,transparent 72%),var(--natt)}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y}
+.hero .topp,.hero .ord{position:relative;pointer-events:none;width:100%}
+.hero a{pointer-events:auto}
+.topp{display:flex;justify-content:space-between;align-items:center;padding-block:1.4rem}
+.topp b{font-size:1.2rem;letter-spacing:-.01em}
+.topp a{text-decoration:none}
+.topp nav a{padding:.6rem 0 .6rem 1.4rem;display:inline-block}
+.topp nav a:hover{text-decoration:underline;text-underline-offset:.3em}
+.ord{padding-top:clamp(2rem,9vh,6.5rem)}
+.ord h1{font-size:clamp(2.9rem,8.6vw,7.4rem);max-width:12ch;line-height:.95;letter-spacing:-.04em}
+.ord p{max-width:33rem;margin-top:1.6rem;font-size:clamp(1.1rem,1.6vw,1.3rem);color:#d5dcff;line-height:1.5}
+.knapp{display:inline-block;background:var(--eld);color:#1a0b02;font-weight:700;text-decoration:none;padding:.85rem 1.4rem;border-radius:.5rem;margin-top:1.8rem;transition:background .15s}
+.knapp:hover{background:#ff8a55}
+.poang{position:absolute;right:var(--kant);bottom:1.2rem;pointer-events:none;color:#b9c4ff;font-size:.95rem;font-variant-numeric:tabular-nums}
+
+/* Listan */
+.lista{padding-block:clamp(3.5rem,8vw,6.5rem) 3rem}
+.listtopp{display:flex;flex-wrap:wrap;gap:1.4rem 3rem;justify-content:space-between;align-items:end;margin-bottom:2rem}
+h2{font-size:clamp(2rem,4.2vw,3.4rem)}
+.filter{display:flex;flex-wrap:wrap;gap:.5rem}
+.filter button{font:inherit;font-size:1rem;color:inherit;background:none;border:1.5px solid var(--linje);border-radius:.5rem;padding:.5rem .95rem;min-height:44px;cursor:pointer}
+.filter button:hover{border-color:var(--black)}
+.filter button[aria-pressed=true]{background:var(--black);border-color:var(--black);color:#fff}
+.kort{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(1rem,2vw,1.75rem)}
+.kort>a{grid-column:span 6;display:flex;flex-direction:column;border-radius:1rem;overflow:hidden;text-decoration:none;background:var(--f);color:var(--t)}
+.kort:not(.filtrerad)>a:nth-child(4n+1),.kort:not(.filtrerad)>a:nth-child(4n+4){grid-column:span 7}
+.kort:not(.filtrerad)>a:nth-child(4n+2),.kort:not(.filtrerad)>a:nth-child(4n+3){grid-column:span 5}
+.kort .txt{padding:clamp(1.2rem,2.2vw,2rem);display:flex;flex-direction:column;gap:.55rem;flex:1}
+.kort h3{font-size:clamp(1.6rem,2.7vw,2.4rem)}
+.kort p{max-width:34ch;line-height:1.4}
+.kort .typ{margin-top:auto;padding-top:.8rem;font-size:.95rem;opacity:.85}
+.omslag{height:clamp(14rem,27vw,24rem);overflow:hidden;display:grid;place-items:center}
+.omslag img{width:100%;height:100%;object-fit:cover;object-position:top;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.omslag svg{width:min(46%,15rem);transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.kort>a:hover .omslag>*{transform:scale(1.03)}
+.pixlar{image-rendering:pixelated}
+
+/* Mindre projekt */
+.mindre{padding-bottom:clamp(3.5rem,8vw,6.5rem)}
+.mindre h2{font-size:clamp(1.5rem,2.6vw,2.1rem);margin-bottom:1rem}
+.mindre ul{list-style:none;margin:0;padding:0;border-top:1.5px solid var(--linje)}
+.mindre li{display:grid;grid-template-columns:12rem 1fr auto;gap:.2rem 2rem;align-items:baseline;padding:1rem 0;border-bottom:1.5px solid var(--linje)}
+.mindre h3{font-size:1.3rem}
+.mindre small{color:var(--dis);font-size:.95rem}
+.mindre li a{color:var(--bla);text-underline-offset:.2em;margin-left:.8rem;padding-block:.5rem}
+footer{background:var(--natt);color:#fff;padding-block:clamp(3rem,6vw,5rem)}
+footer .inre{display:flex;flex-wrap:wrap;gap:1.5rem;justify-content:space-between;align-items:center}
+footer .knapp{margin:0}
+
+/* Projektsidan */
+.phuvud{background:var(--f);color:var(--t);padding-bottom:clamp(2rem,5vw,4rem)}
+.phuvud h1{font-size:clamp(2.8rem,8vw,6.6rem);letter-spacing:-.04em;line-height:.95;margin-top:clamp(1.5rem,5vw,4rem)}
+.phuvud .ingress{font-size:clamp(1.2rem,2.2vw,1.65rem);max-width:32ch;line-height:1.35;margin-top:1.2rem}
+.phuvud .stor{margin-top:clamp(2rem,4vw,3.5rem);border-radius:1rem;overflow:hidden}
+.phuvud .stor img,.phuvud .stor video{width:100%}
+.phuvud .stor svg{width:min(60%,20rem);display:block;margin:2rem 0}
+.pkropp{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:2.5rem clamp(2rem,6vw,6rem);padding-block:clamp(2.5rem,6vw,5rem)}
+.pkropp .om{display:grid;gap:1.2rem;font-size:1.22rem;max-width:62ch;align-content:start}
+.sida h2{font-size:1.15rem;letter-spacing:-.01em;margin-bottom:.5rem}
+.sida>div+div{margin-top:1.8rem}
+.sida .lank{display:block;color:var(--bla);font-weight:600;text-underline-offset:.2em;padding:.35rem 0}
+.fakta{display:grid;gap:.8rem;margin:0}
+.fakta div{display:grid;grid-template-columns:6.2rem 1fr;gap:.8rem;align-items:baseline}
+.fakta dt{font-size:1.9rem;font-weight:700;letter-spacing:-.03em;line-height:1}
+.fakta dd{margin:0;line-height:1.3}
+.bilder{display:grid;grid-template-columns:repeat(2,1fr);gap:2rem clamp(1rem,2vw,1.75rem);padding-bottom:clamp(3rem,6vw,5rem)}
+.bilder figure{margin:0}
+.bilder figure:only-child{grid-column:1/-1}
+.bilder img,.bilder video{width:100%;border-radius:.75rem;border:1px solid var(--linje)}
+figcaption,.not{color:var(--dis);font-size:1rem;margin-top:.6rem}
+.rad{background:var(--f);color:var(--t);padding-block:clamp(2.5rem,5vw,4rem)}
+.rad h2{margin-bottom:1.5rem}
+.rad ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,1fr);gap:1rem;text-align:center}
+.nasta{display:block;padding-block:clamp(2.5rem,6vw,4.5rem);text-decoration:none}
+.nasta strong{display:block;font-size:clamp(2rem,5vw,4rem);letter-spacing:-.03em;line-height:1.05}
+.nasta:hover strong{color:var(--bla)}
+.yt{position:relative;aspect-ratio:16/9}.yt iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+
+@media(max-width:760px){
+  .kort>a,.kort:not(.filtrerad)>a:nth-child(n){grid-column:1/-1}
+  .omslag{height:56vw}
+  .mindre li{grid-template-columns:1fr}
+  .mindre li a{margin-left:.5rem}
+  .pkropp,.bilder{grid-template-columns:minmax(0,1fr)}
+  .rad ul{grid-template-columns:repeat(3,1fr)}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
