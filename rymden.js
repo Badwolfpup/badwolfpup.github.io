@@ -24,7 +24,7 @@
   function rita(t) {
     const S = b < 700 ? 74 : 104;
     g.clearRect(0, 0, b, h);
-    if (galax.complete && galax.naturalWidth) { g.globalAlpha = .55; const s = Math.min(b * .8, 620); g.drawImage(galax, b - s * .82, -s * .12, s, s); g.globalAlpha = 1; }
+    if (galax.complete && galax.naturalWidth) { const mob = b < 700, s = Math.min(b * .8, 620); g.globalAlpha = mob ? .35 : .55; g.drawImage(galax, b - s * .82, mob ? 46 : -s * .12, s, s); g.globalAlpha = 1; }
     g.fillStyle = "#fff";
     for (const s of stjarnor) { g.globalAlpha = .25 + s.d * .45; g.fillRect(s.x, s.y, s.d * 1.7, s.d * 1.7); }
     g.globalAlpha = 1; g.fillStyle = "#7fe3ff";

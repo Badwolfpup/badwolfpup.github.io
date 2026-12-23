@@ -100,3 +100,19 @@ figcaption,.not{color:var(--dis);font-size:1rem;margin-top:.6rem}
   .rad ul{grid-template-columns:repeat(3,1fr)}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+
+/* Mobil */
+.phuvud .stor video{height:auto;aspect-ratio:16/9}
+.phuvud h1{overflow-wrap:break-word}
+.topp a{padding-block:.6rem}
+.sida .lank{padding:.6rem 0}
+@media(max-width:760px){
+  .phuvud h1{font-size:min(2.9rem,10.6vw)}
+  .filter{gap:.4rem}
+  .filter button{padding-inline:.7rem}
+  .mindre li a{display:inline-block;padding:.6rem .5rem;margin:-.6rem 0}
+  /* Skärmbilder beskärs så att de går att läsa, ett tryck öppnar hela bilden */
+  .omslag{height:68vw}
+  .bilder .skarm,.stor .skarm{aspect-ratio:1/1;object-fit:cover;object-position:50% 0}
+  .omslag .skarm.vanster,.bilder .skarm.vanster,.stor .skarm.vanster{object-position:6% 0}
+}
