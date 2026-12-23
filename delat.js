@@ -5,5 +5,5 @@ const LOGGA = `<svg viewBox="14 18 92 90" role="img" aria-label="The LogCraft lo
 // Screenshots are cropped on phones, drawn pictures are shown whole.
 const bildklass = (f) => /^(spel|depths)-/.test(f) ? "" : `skarm${/^kurs-(lesson|ws)/.test(f) ? "" : " vanster"}`;
 const omslag = (p) => p.omslag.logga ? LOGGA
-  : `<img src="media/${p.omslag.bild}" alt="${p.omslag.alt}" class="${p.omslag.pixlar ? "pixlar" : bildklass(p.omslag.bild)}">`;
+  : `<img src="media/${p.omslag.bild}?v=3" alt="${p.omslag.alt}" class="${p.omslag.pixlar ? "pixlar" : bildklass(p.omslag.bild)}">`;
 const typrad = (p) => [...p.typer.map((t) => TYPNAMN[t]), p.status].filter(Boolean).join(", ");

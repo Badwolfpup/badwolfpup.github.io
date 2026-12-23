@@ -10,9 +10,9 @@ if (!p) {
   const nasta = stora[(stora.indexOf(p) + 1) % stora.length];
   const media = p.youtube
     ? `<div class="yt"><iframe src="https://www.youtube-nocookie.com/embed/${p.youtube}" title="Film about ${p.namn}" allowfullscreen loading="lazy"></iframe></div>`
-    : p.film ? `<video controls playsinline preload="none" poster="media/${p.film.affisch}" src="media/${p.film.fil}" width="1280" height="720"></video>`
+    : p.film ? `<video controls playsinline preload="none" poster="media/${p.film.affisch}?v=3" src="media/${p.film.fil}?v=3" width="1280" height="720"></video>`
     : omslag(p);
-  const bilder = p.bilder.map(([f, t]) => `<figure><a href="media/${f}"><img src="media/${f}" alt="${t}" class="${bildklass(f)}" loading="lazy"></a><figcaption>${t}</figcaption></figure>`).join("");
+  const bilder = p.bilder.map(([f, t]) => `<figure><a href="media/${f}?v=3"><img src="media/${f}?v=3" alt="${t}" class="${bildklass(f)}" loading="lazy"></a><figcaption>${t}</figcaption></figure>`).join("");
   sida.innerHTML = `
   <header class="phuvud" style="--f:${p.farg};--t:${p.text}"><div class="inre">${topp}
     <h1>${p.namn}</h1><p class="ingress">${p.kort}</p><div class="stor">${media}</div></div></header>
