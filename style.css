@@ -163,3 +163,22 @@ figcaption,.not{color:var(--dis);font-size:1rem;margin-top:.6rem}
   .telefoner{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(var(--kant)*-1);padding-inline:var(--kant);scroll-padding-inline:var(--kant);gap:1rem;scrollbar-width:none}
   .telefoner figure{flex:0 0 min(68vw,17rem);scroll-snap-align:start}
 }
+
+/* Arrows between the projects: a row at the top on phones, on the edges of the page where there is room */
+.vaxla{display:flex;justify-content:space-between;gap:1rem}
+.vaxla a{display:flex;align-items:center;gap:.6rem;min-height:44px;text-decoration:none;font-weight:600;line-height:1.1}
+.vaxla .fram{flex-direction:row-reverse;view-transition-name:fram}
+.vaxla .bak{view-transition-name:bak}
+.vaxla svg{flex:none;width:2.25rem;height:2.25rem;padding:.55rem;border-radius:50%;background:var(--t);fill:none;stroke:var(--f);stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round;transition:transform .15s}
+@media(min-width:1000px){
+  #sida{--kant:6.5rem}
+  .phuvud{position:relative}
+  .vaxla{position:absolute;inset:0;padding-inline:1.25rem;align-items:flex-start;pointer-events:none;z-index:1}
+  .vaxla a{position:sticky;top:calc(50svh - 2rem);margin-bottom:1.5rem;pointer-events:auto;border-radius:3rem}
+  .vaxla svg{width:4rem;height:4rem;padding:1.1rem;stroke-width:3}
+  .vaxla a:hover svg{transform:scale(1.08)}
+  .vaxla span{position:absolute;left:calc(100% + .6rem);white-space:nowrap;background:var(--t);color:var(--f);padding:.6rem 1rem;border-radius:.5rem;opacity:0;pointer-events:none;transition:opacity .15s}
+  .vaxla .fram span{left:auto;right:calc(100% + .6rem)}
+  .vaxla a:hover span,.vaxla a:focus-visible span{opacity:1}
+}
+@media(prefers-reduced-motion:no-preference){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation-duration:.45s}}
