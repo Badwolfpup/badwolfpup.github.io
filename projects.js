@@ -59,13 +59,13 @@ const PROJEKT = [
     hjalte: { fil: "hero-spel.mp4", affisch: "hero-spel.webp" },
     spelfilm: [
       { fil: "st-space.mp4", affisch: "st-space.webp", namn: "Space", text: "Fly through the waves, pick a card after each one and take on the boss." },
-      { fil: "st-planets.mp4", affisch: "st-planets.webp", namn: "Planets", text: "Three pilots walk and fight side by side. You choose what they learn." },
+      { fil: "st-planets.mp4", affisch: "st-planets.webp", namn: "Planets", text: "Up to four pilots walk and fight side by side. You choose what they learn." },
       { fil: "st-dungeon.mp4", affisch: "st-dungeon.webp", namn: "The dungeon", text: "Explore in 3D and fight in turns, where every enemy shows its next move." },
     ],
     spel: true,
     om: [
       "In the spring of 2391, a star goes out. By the autumn there is a hole in the sky, as large as a hand. Falk, the youngest pilot on the space station Aurora, takes the old ship in hangar nine to find out who is taking them.",
-      "The game has three parts that belong together. In space you fly through waves of enemies and build your ship with cards along the way. On the planets you land with up to three pilots and meet everybody who has lost something. In the dungeon you lead a party of four, one turn at a time. What you find in one part makes you stronger in the others.",
+      "The game has three parts that belong together. In space you fly through waves of enemies and build your ship with cards along the way. On the planets you land with up to four pilots and meet everybody who has lost something. In the dungeon you lead a party of four, one turn at a time. What you find in one part makes you stronger in the others.",
       "The story is told as a comic. Ships, bosses and places are rendered in Blender by scripts, so a change can be run again for the whole game. It is free, has no ads and tells you by itself when there is a new version.",
     ],
     fakta: [["3", "ways to play: space, planets and dungeon"], ["7", "galaxies with a handwritten story"]],
