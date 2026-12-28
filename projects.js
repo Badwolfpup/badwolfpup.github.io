@@ -121,7 +121,7 @@ const PROJEKT = [
       "When somebody dies, a window shows what killed them, whether it could have been avoided and what they still had left to use.",
       "The buttons, windows and timelines are all drawn in code, without any other libraries. The tests run the whole add-on outside the game, against a simulated version of the game's interface.",
     ],
-    teknik: ["Lua", "Python", "Data from Warcraft Logs", "xAI text-to-speech"],
+    teknik: ["Lua", "Python", "xAI text-to-speech"],
     bilder: [
       ["critreminder-1.webp", "A player's abilities in the order they want to use them, with voice and countdown for each."],
       ["critreminder-2.webp", "Reminders during play: what to do now, what to do next and how many seconds are left."],
