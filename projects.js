@@ -6,11 +6,13 @@
   stor      true = large card, built with AI. Without it = the list "Projects I coded myself"
   dold      true = hidden everywhere on the site (optional)
   knapp     [text, address] for the main button, such as a download (optional)
-  skarmar   [file, description] x 3 upright screenshots at the top (optional)
+  hjalte    { fil, affisch } short clip without sound for the top of the start page (optional)
+  spelfilm  [{ fil, affisch, namn, text }] upright recordings from a phone (optional)
+  spel      true = the small game with the ship is shown on the page (optional)
   omslag    { bild } or { logga: true } for LogCraft's drawn cover
   farg      card background, text = colour of the text on top of it
   youtube   the video id, the part after "v=" in the address (optional)
-  film      { fil, affisch } for a video file of our own (optional)
+  film      { fil, affisch, texter } for a video file of our own (optional). texter = [second, text] shown below it
   bilder    [file, caption] (optional)
   lankar    [text, address]
 */
@@ -31,11 +33,12 @@ const PROJEKT = [
     omslag: { bild: "kurs-home-lit.webp", alt: "The course site's start page with three of the sites you build" },
     om: [
       "CUL coding is for adults who have never written a line of code. You build six real sites, one at a time: first with HTML and CSS, then with the JavaScript that brings them to life.",
-      "Lessons are read step by step next to a live figure. Exercises are typed in a real code editor in the browser and checked right away. After the basics there are tracks in React, TypeScript, backend and Git.",
+      "Lessons are read step by step next to a live figure. Exercises are typed in a real code editor in the browser and checked right away. Each step builds on the one before it, so the site grows in front of you while you learn. After the basics there are tracks in React, TypeScript, backend and Git.",
     ],
     fakta: [["15", "courses in HTML, CSS and JavaScript"], ["90", "workshops and exercises"], ["30", "projects to build on your own"], ["2", "languages, Swedish and English"]],
     teknik: ["React 19", "TypeScript", "Vite", "Tailwind", "Monaco Editor", "Three.js", "Vitest", "Cloudflare"],
     film: { fil: "kurs-film.mp4", affisch: "kurs-film.webp" },
+    hjalte: { fil: "hero-kurs.mp4", affisch: "hero-kurs.webp" },
     bilder: [
       ["kurs-lesson-3.webp", "A lesson: the text on the left, the figure responds in the middle."],
       ["kurs-ws-34.webp", "A workshop in the editor, with the result in phone size beside it."],
@@ -53,10 +56,16 @@ const PROJEKT = [
     farg: "#11173d", text: "#cfd9ff",
     knapp: ["Get it for Android", "https://github.com/Badwolfpup/star-thief/releases/latest"],
     omslag: { bild: "spel-serie-empty_ships.webp", alt: "Comic panel from the game: empty ships coming out of a black hole" },
-    skarmar: [["spel-skarm-1.webp", "Space: the ship among asteroids and enemy fire"], ["spel-skarm-2.webp", "Planets: a fight with a spiky creature"], ["spel-skarm-3.webp", "The dungeon: a walk down a green corridor"]],
+    hjalte: { fil: "hero-spel.mp4", affisch: "hero-spel.webp" },
+    spelfilm: [
+      { fil: "st-space.mp4", affisch: "st-space.webp", namn: "Space", text: "Fly through the waves, pick a card after each one and take on the boss." },
+      { fil: "st-planets.mp4", affisch: "st-planets.webp", namn: "Planets", text: "Three pilots walk and fight side by side. You choose what they learn." },
+      { fil: "st-dungeon.mp4", affisch: "st-dungeon.webp", namn: "The dungeon", text: "Explore in 3D and fight in turns, where every enemy shows its next move." },
+    ],
+    spel: true,
     om: [
       "In the spring of 2391, a star goes out. By the autumn there is a hole in the sky, as large as a hand. Falk, the youngest pilot on the space station Aurora, takes the old ship in hangar nine to find out who is taking them.",
-      "The game has three parts that belong together. In space you fly through waves of enemies and choose new cards along the way. On the planets you land, take a walk and meet everybody who has lost something. In the dungeon you lead a party of four, one turn at a time.",
+      "The game has three parts that belong together. In space you fly through waves of enemies and build your ship with cards along the way. On the planets you land with up to three pilots and meet everybody who has lost something. In the dungeon you lead a party of four, one turn at a time. What you find in one part makes you stronger in the others.",
       "The story is told as a comic. Ships, bosses and places are rendered in Blender by scripts, so a change can be run again for the whole game. It is free, has no ads and tells you by itself when there is a new version.",
     ],
     fakta: [["3", "ways to play: space, planets and dungeon"], ["7", "galaxies with a handwritten story"]],
@@ -96,9 +105,12 @@ const PROJEKT = [
     typer: ["web"], stor: true, status: "In daily use",
     farg: "#e9e1d0", text: "#1d4852",
     omslag: { bild: "admin-deltagare.webp", alt: "The participants page with a card for each person" },
+    film: { fil: "admin-film.mp4", affisch: "admin-film.webp", texter: [[0, "Everyone on the course. Whoever has been away for long is moved to the top."], [2.5, "One person’s week: planned hours, absence and schedule."], [8.5, "Arrival times are set in the list and saved at once."], [12.3, "The whole week in one table."], [14.7, "Statistics for any period."], [17.3, "How full each classroom is."], [19.3, "Seats for every morning and afternoon."], [24.6, "And a dark mode."]] },
+    hjalte: { fil: "hero-admin.mp4", affisch: "hero-admin.webp" },
     om: [
       "Teachers and coaches need to know who is on site, who has been away for long, where everyone sits and who is borrowing which computer. Here it is all in one place.",
       "Anyone who has been away too long is moved to the top with a red border. Remote periods and breaks are taken into account, so nobody is flagged without reason. Coaches only see their own participants, and only as initials.",
+      "From the same place you see how full each classroom is, move people between seats and lend out computers. Statistics show how many come, on which days and for how long.",
       "The project has two parts: the interface in React and its own server in ASP.NET Core, with a database and login by one-time code.",
     ],
     teknik: ["React 19", "TypeScript", "TanStack Query", "Tailwind", "ASP.NET Core 10", "Entity Framework", "SQL Server"],
@@ -107,7 +119,7 @@ const PROJEKT = [
       ["admin-sal.webp", "The classroom, with seating for every half day."],
       ["admin-datorer.webp", "The computers and how booked they are."],
     ],
-    not: "The system is in Swedish. Everyone in the pictures is made up.",
+    not: "The system is in Swedish. Everyone in the film and the pictures is made up.",
     lankar: [],
   },
   {

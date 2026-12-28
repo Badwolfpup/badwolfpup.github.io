@@ -126,5 +126,40 @@ figcaption,.not{color:var(--dis);font-size:1rem;margin-top:.6rem}
   .kort.kort>a:last-child:nth-child(odd){flex-direction:row}
   .kort>a:last-child:nth-child(odd) .omslag{flex:0 0 58%}
 }
-.skarmar{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(.5rem,1.6vw,1.5rem);max-width:60rem}
-.phuvud .skarmar img{border-radius:clamp(.5rem,1.2vw,1rem)}
+
+
+
+/* The start page's top: recordings from the projects */
+.topphero{background:var(--f,#17130d);color:var(--t,#ffd9a0);transition:background .7s,color .7s;padding-bottom:clamp(2.5rem,6vw,5rem)}
+.topphero .delad{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(2rem,4vw,4.5rem);align-items:center;padding-top:clamp(1.5rem,5vh,4rem)}
+.topphero .ord{padding:0}
+.topphero .ord h1{font-size:clamp(2.7rem,min(5.4vw,10vh),5.2rem)}
+.topphero .ord p{color:inherit;max-width:30rem}
+.skarmen{display:grid;border-radius:1rem;overflow:hidden;aspect-ratio:16/9;background:#0008;box-shadow:0 1.5rem 4rem #0005}
+.skarmen video{grid-area:1/1;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .5s}
+.skarmen video.nu{opacity:1}
+.val{display:flex;justify-content:space-between;gap:1rem;margin-top:.9rem}
+.val>div{display:flex;flex-wrap:wrap;gap:0 1.6rem}
+.val button{font:inherit;font-size:1.05rem;color:inherit;background:none;border:0;padding:.6rem 0;min-height:44px;cursor:pointer;position:relative;opacity:.75}
+.val button[aria-pressed=true]{opacity:1;font-weight:700}
+.val button i{position:absolute;left:0;right:0;bottom:.35rem;height:3px;border-radius:2px;background:currentColor;transform:scaleX(0);transform-origin:0 50%}
+#paus{min-width:44px;font-size:.9rem}
+.phuvud .filmtext{padding:.9rem 0 0;font-size:clamp(1.1rem,1.7vw,1.35rem);min-height:3.6rem}
+.phuvud .stor:has(.filmtext),.phuvud .stor:has(.telefoner){border-radius:0;overflow:visible}
+.phuvud .stor:has(.filmtext) video{border-radius:1rem}
+.telefoner{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(1rem,3vw,3rem);max-width:66rem}
+.telefoner figure{margin:0;position:relative}
+.phuvud .stor .telefoner video{aspect-ratio:1/2;height:auto;border-radius:clamp(1rem,2vw,1.6rem);background:#0a1030}
+.telefoner figcaption{color:inherit;font-size:1.05rem;line-height:1.4;margin-top:1rem}
+.telefoner b{display:block;font-size:1.35rem;letter-spacing:-.01em}
+.paus{float:right;width:44px;height:44px;margin:.7rem 0 0 .5rem;border:1.5px solid currentColor;border-radius:50%;background:none;color:inherit;font-size:.8rem;cursor:pointer;opacity:.8}
+.rymd{min-height:min(70svh,38rem);margin-top:clamp(1rem,3vw,2rem)}
+.rymd p{margin-top:1rem}
+@media(max-width:760px){
+  .topphero .delad{grid-template-columns:minmax(0,1fr);gap:2rem;padding-top:1.2rem}
+  .topphero .ord h1{font-size:min(3.1rem,12.6vw)}
+  .val>div{gap:0 1.2rem}
+  /* The recordings are swiped sideways, or they would be too small to see */
+  .telefoner{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(var(--kant)*-1);padding-inline:var(--kant);scroll-padding-inline:var(--kant);gap:1rem;scrollbar-width:none}
+  .telefoner figure{flex:0 0 min(68vw,17rem);scroll-snap-align:start}
+}
