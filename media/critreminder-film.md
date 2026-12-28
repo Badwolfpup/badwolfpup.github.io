@@ -36,6 +36,6 @@ Changing the order of the abilities, the reminders on screen, and the plan for t
 
 - Lua 5.1 and the game's own interface for add-ons, with no other libraries
 - An own set of interface parts (buttons, windows, timelines), all drawn in code
-- Python scripts that turn the game's data files and recorded fights from Warcraft Logs into the add-on's data
+- Python scripts that turn the game's data files and recorded fights into the add-on's data
 - Tests that run the whole add-on outside the game, against a simulated version of its interface
 - Voice clips made with xAI text-to-speech
