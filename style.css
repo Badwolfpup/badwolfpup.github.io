@@ -116,6 +116,7 @@ figcaption,.not{color:var(--dis);font-size:1rem;margin-top:.6rem}
   .bilder .skarm,.stor .skarm{aspect-ratio:1/1;object-fit:cover;object-position:50% 0}
   .omslag .skarm.vanster,.bilder .skarm.vanster,.stor .skarm.vanster{object-position:6% 0}
   .bilder .skarm.efter-meny{object-position:31% 0}
+  .bilder .skarm.kant{object-position:0 0}
 }
 
 /* Two kinds of projects */
