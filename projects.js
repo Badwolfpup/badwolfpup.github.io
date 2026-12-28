@@ -110,7 +110,7 @@ const PROJEKT = [
     slug: "crit-reminder",
     namn: "Crit Reminder",
     kort: "Tells World of Warcraft players what to press, and when.",
-    typer: ["games"], stor: true, status: "In testing",
+    typer: ["games"], stor: true, status: "Coming soon to CurseForge",
     farg: "#3a1b57", text: "#ffe08a",
     omslag: { bild: "critreminder-2.webp", alt: "Reminders in the game, with the seconds counted down" },
     film: { fil: "critreminder-film.mp4", affisch: "critreminder-film.webp", texter: [[0, "A player's own abilities, sorted by what they are for. Each one can have its own voice and countdown."], [7, "Moved earlier in the list, an ability is suggested sooner."], [12, "A plan of the player's own: which ability to use at which second of the fight."], [15, "The same plan while playing. The next thing to do is counted down, and the small icons show what comes after it."], [27, "After a death: what killed the player, and what was ready but never used."], [34, "Now the leader of the group. One click makes a plan for the whole group."], [38, "The draft, based on how 50 other groups beat the same boss. Each row is a player."], [45, "The plan is saved under a name."], [48, "Everything in it can be changed, down to the second."], [53, "The same plan for the next stage of the fight."]] },
