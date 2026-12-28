@@ -1,5 +1,8 @@
-const stora = PROJEKT.filter((p) => p.stor);
-const p = stora.find((x) => x.slug === new URLSearchParams(location.search).get("p"));
+const stora = SYNLIGA.filter((p) => p.stor);
+// Old addresses that may have been shared.
+const FLYTTAT = { "space-hunt": "star-thief" };
+const sokt = new URLSearchParams(location.search).get("p");
+const p = stora.find((x) => x.slug === (FLYTTAT[sokt] || sokt));
 const sida = document.getElementById("sida");
 const topp = `<div class="topp"><a href="index.html"><b>Adam Folke</b></a><nav><a href="index.html#projects">All projects</a></nav></div>`;
 
@@ -10,12 +13,13 @@ if (!p) {
   const nasta = stora[(stora.indexOf(p) + 1) % stora.length];
   const media = p.youtube
     ? `<div class="yt"><iframe src="https://www.youtube-nocookie.com/embed/${p.youtube}" title="Film about ${p.namn}" allowfullscreen loading="lazy"></iframe></div>`
-    : p.film ? `<video controls playsinline preload="none" poster="media/${p.film.affisch}?v=3" src="media/${p.film.fil}?v=3" width="1280" height="720"></video>`
+    : p.film ? `<video controls playsinline preload="none" poster="media/${p.film.affisch}?v=4" src="media/${p.film.fil}?v=4" width="1280" height="720"></video>`
+    : p.skarmar ? `<div class="skarmar">${p.skarmar.map(([f, t]) => `<img src="media/${f}?v=4" alt="${t}">`).join("")}</div>`
     : omslag(p);
-  const bilder = p.bilder.map(([f, t]) => `<figure><a href="media/${f}?v=3"><img src="media/${f}?v=3" alt="${t}" class="${bildklass(f)}" loading="lazy"></a><figcaption>${t}</figcaption></figure>`).join("");
+  const bilder = p.bilder.map(([f, t]) => `<figure><a href="media/${f}?v=4"><img src="media/${f}?v=4" alt="${t}" class="${bildklass(f)}" loading="lazy"></a><figcaption>${t}</figcaption></figure>`).join("");
   sida.innerHTML = `
   <header class="phuvud" style="--f:${p.farg};--t:${p.text}"><div class="inre">${topp}
-    <h1>${p.namn}</h1><p class="ingress">${p.kort}</p><div class="stor">${media}</div></div></header>
+    <h1>${p.namn}</h1><p class="ingress">${p.kort}</p>${p.knapp ? `<a class="knapp" href="${p.knapp[1]}">${p.knapp[0]}</a>` : ""}<div class="stor">${media}</div></div></header>
   <main>
     <div class="pkropp inre">
       <div class="om">${p.om.map((t) => `<p>${t}</p>`).join("")}${p.not ? `<p class="not">${p.not}</p>` : ""}</div>

@@ -3,7 +3,10 @@
 
   slug      the address: project.html?p=slug
   typer     which filters it appears under (see TYPER below)
-  stor      true = large card on the start page
+  stor      true = large card, built with AI. Without it = the list "Projects I coded myself"
+  dold      true = hidden everywhere on the site (optional)
+  knapp     [text, address] for the main button, such as a download (optional)
+  skarmar   [file, description] x 3 upright screenshots at the top (optional)
   omslag    { bild } or { logga: true } for LogCraft's drawn cover
   farg      card background, text = colour of the text on top of it
   youtube   the video id, the part after "v=" in the address (optional)
@@ -39,21 +42,24 @@ const PROJEKT = [
       ["web-react.webp", "The React track, where the same kind of sites are built from components."],
       ["web-backend.webp", "The backend track, from a first server to logging in."],
     ],
-    lankar: [["Open culcoding.com", "https://www.culcoding.com"]],
+    knapp: ["Open culcoding.com", "https://www.culcoding.com"],
+    lankar: [],
   },
   {
-    slug: "space-hunt",
-    namn: "Space Hunt",
-    kort: "A space shooter for Android where somebody is stealing the stars.",
-    typer: ["mobile", "games"], stor: true, status: "In development",
+    slug: "star-thief",
+    namn: "Star Thief",
+    kort: "An Android game in three parts, where somebody has taken the stars.",
+    typer: ["mobile", "games"], stor: true, status: "Free download",
     farg: "#11173d", text: "#cfd9ff",
+    knapp: ["Get it for Android", "https://github.com/Badwolfpup/star-thief/releases/latest"],
     omslag: { bild: "spel-serie-empty_ships.webp", alt: "Comic panel from the game: empty ships coming out of a black hole" },
+    skarmar: [["spel-skarm-1.webp", "Space: the ship among asteroids and enemy fire"], ["spel-skarm-2.webp", "Planets: a fight with a spiky creature"], ["spel-skarm-3.webp", "The dungeon: a walk down a green corridor"]],
     om: [
-      "In the spring of 2391, a star goes out. By the autumn there is a hole in the sky, as large as a hand. Falk, the youngest pilot on the space station Aurora, takes the old ship in hangar nine to find out who is turning them off.",
-      "Every flight is a run of its own: wave after wave of enemies, a new card to choose after each wave and a guardian at the end of every area. Between flights you expand the station, train pilots and put together your deck. The story is told as a comic.",
-      "Ships, bosses and places are rendered in Blender by scripts, so a change can be run again for the whole game.",
+      "In the spring of 2391, a star goes out. By the autumn there is a hole in the sky, as large as a hand. Falk, the youngest pilot on the space station Aurora, takes the old ship in hangar nine to find out who is taking them.",
+      "The game has three parts that belong together. In space you fly through waves of enemies and choose new cards along the way. On the planets you land, take a walk and meet everybody who has lost something. In the dungeon you lead a party of four, one turn at a time.",
+      "The story is told as a comic. Ships, bosses and places are rendered in Blender by scripts, so a change can be run again for the whole game. It is free, has no ads and tells you by itself when there is a new version.",
     ],
-    fakta: [["6", "galaxies with a handwritten story"], ["50", "stages in the first galaxy alone"], ["17,000", "lines of Kotlin"]],
+    fakta: [["3", "ways to play: space, planets and dungeon"], ["7", "galaxies with a handwritten story"]],
     teknik: ["Kotlin", "Jetpack Compose", "Blender", "Python", "GitHub Actions"],
     bilder: [
       ["spel-serie-missing_stars.webp", "The hole in the sky, from the intro."],
@@ -62,7 +68,8 @@ const PROJEKT = [
       ["spel-serie-city.webp", "The city after dark."],
     ],
     rad: { rubrik: "Some of the characters", filer: [["spel-cast-falk.webp", "Falk"], ["spel-cast-vega.webp", "Captain Vega"], ["spel-cast-echo.webp", "Echo"], ["spel-cast-pip.webp", "Pip"], ["spel-cast-okto.webp", "Okto"], ["spel-cast-nix.webp", "Nix"]] },
-    lankar: [],
+    not: "Needs Android 8 or later. It isn't in Google Play, so Android asks whether your browser may install apps the first time.",
+    lankar: [["How to install it", "https://github.com/Badwolfpup/star-thief#get-it"]],
   },
   {
     slug: "logcraft",
@@ -70,6 +77,7 @@ const PROJEKT = [
     kort: "Shows World of Warcraft raiders what killed them and which gear to go for.",
     typer: ["windows"], stor: true, status: "Free download",
     farg: "#1f646e", text: "#fbe6bd",
+    knapp: ["Download for Windows", "https://github.com/Badwolfpup/LogCraft/releases/latest/download/LogCraft-win-Setup.exe"],
     omslag: { logga: true },
     om: [
       "After a failed boss attempt you want to know why. LogCraft reads the game's combat log on your own computer and shows the first deaths side by side, what each player had left to use and a replay of what happened.",
@@ -78,7 +86,8 @@ const PROJEKT = [
     ],
     teknik: ["Windows", "SimulationCraft", "GitHub Releases"],
     bilder: [],
-    lankar: [["Download and read more on GitHub", "https://github.com/Badwolfpup/LogCraft"], ["The nightly SimulationCraft builds", "https://github.com/Badwolfpup/simc-nightly"]],
+    not: "The app isn't signed, so Windows may warn you the first time. Choose More info, then Run anyway.",
+    lankar: [["Read more on GitHub", "https://github.com/Badwolfpup/LogCraft"], ["The nightly SimulationCraft builds", "https://github.com/Badwolfpup/simc-nightly"]],
   },
   {
     slug: "course-admin",
@@ -118,10 +127,12 @@ const PROJEKT = [
       ["rec3.webp", "A recipe with its portion worked out."],
     ],
     not: "The app and the demo are in Swedish.",
-    lankar: [["Try the demo", "https://badwolfpup.github.io/receptbanken/"], ["The code on GitHub", "https://github.com/Badwolfpup/receptbanken"]],
+    knapp: ["Try the demo", "https://badwolfpup.github.io/receptbanken/"],
+    lankar: [["The code on GitHub", "https://github.com/Badwolfpup/receptbanken"]],
   },
   {
     slug: "into-the-depths",
+    dold: true,
     namn: "Into the Depths",
     kort: "A turn-based role-playing game in a labyrinth that is new every time.",
     typer: ["windows", "games"], stor: true, status: "In development",
@@ -135,10 +146,14 @@ const PROJEKT = [
     bilder: [["depths-hjaltar.webp", "Warrior, mage, priest and rogue."]],
     lankar: [],
   },
-  { slug: "opensenpai", namn: "OpenSenpai", kort: "AI chat inside VS Code, with its own server.", typer: ["web"], teknik: ["TypeScript", "ASP.NET Core", "SignalR", "Claude API"] },
-  { slug: "harpan", namn: "Harpan", kort: "Klondike solitaire, with an autoplayer that finds the next move.", typer: ["windows", "games"], teknik: ["C#", "WPF"] },
-  { slug: "yatzy", namn: "Yatzy", kort: "Yatzy against others online, with a lobby and chat.", typer: ["windows", "games"], teknik: ["C#", "WPF", "SignalR"], repo: "https://github.com/Badwolfpup/Yatzy" },
-  { slug: "black-jack", namn: "Black Jack", kort: "A casino table with chips, splits, insurance and sound.", typer: ["windows", "games"], teknik: ["C#", "Windows Forms"], repo: "https://github.com/Badwolfpup/Black-Jack" },
-  { slug: "chess", namn: "Chess", kort: "A chessboard that validates moves and warns of check.", typer: ["windows", "games"], teknik: ["C#", "WPF"], repo: "https://github.com/Badwolfpup/Chess" },
-  { slug: "patiens", namn: "Patiens", kort: "Solitaire in the browser, without a framework.", typer: ["web", "games"], teknik: ["JavaScript", "HTML", "CSS"], repo: "https://github.com/Badwolfpup/Patiens" },
+
+  // Coded by myself: no "stor", shown in the lower list
+  { slug: "harpan", namn: "Harpan", kort: "Klondike solitaire, with an autoplayer that finds the next move.", typer: ["windows", "games"], teknik: ["C#", "WPF"], lankar: [["Code", "https://github.com/Badwolfpup/Harpan"]] },
+  { slug: "yatzy", namn: "Yatzy", kort: "Yatzy against others online, with a lobby, chat and a server of its own.", typer: ["windows", "games"], teknik: ["C#", "WPF", "SignalR"], lankar: [["Code", "https://github.com/Badwolfpup/Yatzy"], ["Server", "https://github.com/Badwolfpup/YatzyServer"]] },
+  { slug: "black-jack", namn: "Black Jack", kort: "A casino table with chips, splits, insurance and sound.", typer: ["windows", "games"], teknik: ["C#", "Windows Forms"], lankar: [["Code", "https://github.com/Badwolfpup/Black-Jack"]] },
+  { slug: "chess", namn: "Chess", kort: "A chessboard that validates moves and warns of check.", typer: ["windows", "games"], teknik: ["C#", "WPF"], lankar: [["Code", "https://github.com/Badwolfpup/Chess"]] },
+
+  // Hidden for now
+  { slug: "opensenpai", dold: true, namn: "OpenSenpai", kort: "AI chat inside VS Code, with its own server.", typer: ["web"], teknik: ["TypeScript", "ASP.NET Core", "SignalR", "Claude API"], lankar: [] },
+  { slug: "patiens", dold: true, namn: "Patiens", kort: "Solitaire in the browser, without a framework.", typer: ["web", "games"], teknik: ["JavaScript", "HTML", "CSS"], lankar: [["Code", "https://github.com/Badwolfpup/Patiens"]] },
 ];

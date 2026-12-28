@@ -1,4 +1,4 @@
-// The start page's space: Space Hunt's own sprites. The ship follows the pointer and fires by itself.
+// The start page's space: Star Thief's own sprites. The ship follows the pointer and fires by itself.
 (() => {
   const hero = document.getElementById("hero"), c = hero.querySelector("canvas"), g = c.getContext("2d"), poang = document.getElementById("poang");
   const lugn = matchMedia("(prefers-reduced-motion:reduce)").matches;

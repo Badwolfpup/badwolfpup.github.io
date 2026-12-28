@@ -1,7 +1,7 @@
 const kort = document.getElementById("kort"), mindre = document.getElementById("mindre"), filter = document.getElementById("filter");
 
 function visa(typ) {
-  const val = PROJEKT.filter((p) => !typ || p.typer.includes(typ));
+  const val = SYNLIGA.filter((p) => !typ || p.typer.includes(typ));
   kort.classList.toggle("filtrerad", !!typ);
   kort.innerHTML = val.filter((p) => p.stor).map((p) =>
     `<a href="project.html?p=${p.slug}" style="--f:${p.farg};--t:${p.text}"><div class="omslag">${omslag(p)}</div>
@@ -9,7 +9,7 @@ function visa(typ) {
   const sma = val.filter((p) => !p.stor);
   mindre.hidden = !sma.length;
   mindre.querySelector("ul").innerHTML = sma.map((p) =>
-    `<li><h3>${p.namn}</h3><span>${p.kort}</span><span><small>${p.teknik.join(", ")}</small> ${p.repo ? `<a href="${p.repo}" aria-label="Code for ${p.namn}">Code</a>` : ""}</span></li>`).join("");
+    `<li><h3>${p.namn}</h3><span>${p.kort}</span><span><small>${p.teknik.join(", ")}</small> ${p.lankar.map(([t, u]) => `<a href="${u}" aria-label="${t}: ${p.namn}">${t}</a>`).join("")}</span></li>`).join("");
   for (const b of filter.children) b.setAttribute("aria-pressed", String(b.dataset.typ === (typ || "")));
 }
 

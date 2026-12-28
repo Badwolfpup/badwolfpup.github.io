@@ -52,7 +52,7 @@ h2{font-size:clamp(2rem,4.2vw,3.4rem)}
 
 /* Smaller projects */
 .mindre{padding-bottom:clamp(3.5rem,8vw,6.5rem)}
-.mindre h2{font-size:clamp(1.5rem,2.6vw,2.1rem);margin-bottom:1rem}
+.mindre h2{margin-bottom:1rem;scroll-margin-top:2rem}
 .mindre ul{list-style:none;margin:0;padding:0;border-top:1.5px solid var(--linje)}
 .mindre li{display:grid;grid-template-columns:12rem 1fr auto;gap:.2rem 2rem;align-items:baseline;padding:1rem 0;border-bottom:1.5px solid var(--linje)}
 .mindre h3{font-size:1.3rem}
@@ -116,3 +116,15 @@ figcaption,.not{color:var(--dis);font-size:1rem;margin-top:.6rem}
   .bilder .skarm,.stor .skarm{aspect-ratio:1/1;object-fit:cover;object-position:50% 0}
   .omslag .skarm.vanster,.bilder .skarm.vanster,.stor .skarm.vanster{object-position:6% 0}
 }
+
+/* Two kinds of projects */
+.listtopp{margin-bottom:1rem}
+.lead{max-width:62ch;color:var(--dis);margin-bottom:2rem}
+.lead a{color:var(--bla);text-underline-offset:.2em}
+.kort.kort>a:last-child:nth-child(odd){grid-column:1/-1}
+@media(min-width:761px){
+  .kort.kort>a:last-child:nth-child(odd){flex-direction:row}
+  .kort>a:last-child:nth-child(odd) .omslag{flex:0 0 58%}
+}
+.skarmar{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(.5rem,1.6vw,1.5rem);max-width:60rem}
+.phuvud .skarmar img{border-radius:clamp(.5rem,1.2vw,1rem)}
