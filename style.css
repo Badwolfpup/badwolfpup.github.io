@@ -115,6 +115,7 @@ figcaption,.not{color:var(--dis);font-size:1rem;margin-top:.6rem}
   .omslag{height:68vw}
   .bilder .skarm,.stor .skarm{aspect-ratio:1/1;object-fit:cover;object-position:50% 0}
   .omslag .skarm.vanster,.bilder .skarm.vanster,.stor .skarm.vanster{object-position:6% 0}
+  .bilder .skarm.efter-meny{object-position:31% 0}
 }
 
 /* Two kinds of projects */
@@ -138,7 +139,7 @@ figcaption,.not{color:var(--dis);font-size:1rem;margin-top:.6rem}
 .skarmen{display:grid;border-radius:1rem;overflow:hidden;aspect-ratio:16/9;background:#0008;box-shadow:0 1.5rem 4rem #0005}
 .skarmen video{grid-area:1/1;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .5s}
 .skarmen video.nu{opacity:1}
-.val{display:flex;justify-content:space-between;gap:1rem;margin-top:.9rem}
+.val{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;margin-top:.9rem}
 .val>div{display:flex;flex-wrap:wrap;gap:0 1.6rem}
 .val button{font:inherit;font-size:1.05rem;color:inherit;background:none;border:0;padding:.6rem 0;min-height:44px;cursor:pointer;position:relative;opacity:.75}
 .val button[aria-pressed=true]{opacity:1;font-weight:700}
