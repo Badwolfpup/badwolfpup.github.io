@@ -6,6 +6,7 @@
   stor      true = large card, built with AI. Without it = the list "Projects I coded myself"
   dold      true = hidden everywhere on the site (optional)
   knapp     [text, address] for the main button, such as a download (optional)
+  knappAndroid  [text, address] shown instead of knapp on Android; the other one becomes a link (optional)
   hjalte    { fil, affisch } short clip without sound for the top of the start page (optional)
   spelfilm  [{ fil, affisch, namn, text }] upright recordings from a phone (optional)
   spel      true = the small game with the ship is shown on the page (optional)
@@ -146,6 +147,7 @@ const PROJEKT = [
     typer: ["windows", "mobile"], stor: true, status: "Free download",
     farg: "#10402a", text: "#d9f7b8",
     knapp: ["Download for Windows", "https://github.com/Badwolfpup/gamba/releases/latest/download/Gamba-win-Setup.exe"],
+    knappAndroid: ["Download for Android", "https://github.com/Badwolfpup/gamba/releases/latest/download/Gamba.apk"],
     omslag: { bild: "gamba-1.webp", alt: "An open round: the systems on the left, and the chosen system's 13 matches with their signs on the right" },
     film: { fil: "gamba-film.mp4", affisch: "gamba-film.webp", texter: [[0, "A round has 13 matches: home win, draw or away win. The app has built seven systems for it, one per row."], [7.4, "One of them: 495 combinations. Each match shows which outcomes are covered, what everyone else has picked and what the model thinks."], [14, "What the system promises. Matches of one colour belong together, with a rule such as one or two of three right."], [18.5, "A system of your own starts with the matches you are sure about."], [25.5, "The app fills in the rest, within 300 combinations. Its own choices are paler than yours."], [34.2, "While the matches are played: the current outcome is outlined, and a red cell is a match the system has lost."], [42.9, "Afterwards: how close every system came, round by round, and what it cost."], [49.4, "The same rounds on the phone, where systems can be built too. It syncs with the computer over the home network."]] },
     hjalte: { fil: "hero-gamba.mp4", affisch: "hero-gamba.webp" },
@@ -166,7 +168,7 @@ const PROJEKT = [
       ["gamba-4.webp", "On the phone: the round, one system and the editor."],
     ],
     not: "The rounds in the film and the pictures are made up. The app is in Swedish and never places a bet. Results come from football-data.co.uk and the rounds from Svenska Spel; the project has no connection to either. The Windows program isn't signed, so Windows may warn you the first time. Choose More info, then Run anyway. The Android app isn't in Google Play, so Android asks whether your browser may install apps.",
-    lankar: [["Download for Android", "https://github.com/Badwolfpup/gamba/releases/latest/download/Gamba.apk"], ["The code on GitHub", "https://github.com/Badwolfpup/gamba"]],
+    lankar: [["The code on GitHub", "https://github.com/Badwolfpup/gamba"]],
   },
   {
     slug: "course-admin",

@@ -12,21 +12,26 @@ if (!p) {
   document.title = `${p.namn} – Adam Folke`;
   const nasta = stora[(stora.indexOf(p) + 1) % stora.length], forra = stora.at(stora.indexOf(p) - 1);
   const pil = (x, ord, d) => `<a class="${d < 0 ? "bak" : "fram"}" href="project.html?p=${x.slug}" aria-label="${ord} project: ${x.namn}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d < 0 ? "M15 4 7 12l8 8" : "m9 4 8 8-8 8"}"/></svg><span>${x.namn}</span></a>`;
+  // The main button fits the device, and the other download becomes the first link.
+  // Android tablets often say that they are Linux computers, but they have a touch screen.
+  const android = /Android/.test(navigator.userAgent) || (/Linux/.test(navigator.userAgent) && navigator.maxTouchPoints > 0);
+  const [knapp, andra] = p.knappAndroid && android ? [p.knappAndroid, p.knapp] : [p.knapp, p.knappAndroid];
+  const lankar = andra ? [andra, ...p.lankar] : p.lankar;
   const media = p.youtube
     ? `<div class="yt"><iframe src="https://www.youtube-nocookie.com/embed/${p.youtube}" title="Film about ${p.namn}" allowfullscreen loading="lazy"></iframe></div>`
-    : p.film ? `<video controls playsinline preload="none" poster="media/${p.film.affisch}?v=17" src="media/${p.film.fil}?v=17" width="1280" height="720"${p.film.texter ? " muted loop" : ""}></video>${p.film.texter ? `<p class="filmtext" aria-live="off">${p.film.texter[0][1]}</p>` : ""}`
-    : p.spelfilm ? `<div class="telefoner">${p.spelfilm.map((s) => `<figure><video muted loop playsinline preload="none" poster="media/${s.affisch}?v=17" src="media/${s.fil}?v=17" width="540" height="1080" aria-label="Recording from ${p.namn}: ${s.namn}"></video><button type="button" class="paus" aria-label="Play ${s.namn}">▶</button><figcaption><b>${s.namn}</b>${s.text}</figcaption></figure>`).join("")}</div>`
+    : p.film ? `<video controls playsinline preload="none" poster="media/${p.film.affisch}?v=18" src="media/${p.film.fil}?v=18" width="1280" height="720"${p.film.texter ? " muted loop" : ""}></video>${p.film.texter ? `<p class="filmtext" aria-live="off">${p.film.texter[0][1]}</p>` : ""}`
+    : p.spelfilm ? `<div class="telefoner">${p.spelfilm.map((s) => `<figure><video muted loop playsinline preload="none" poster="media/${s.affisch}?v=18" src="media/${s.fil}?v=18" width="540" height="1080" aria-label="Recording from ${p.namn}: ${s.namn}"></video><button type="button" class="paus" aria-label="Play ${s.namn}">▶</button><figcaption><b>${s.namn}</b>${s.text}</figcaption></figure>`).join("")}</div>`
     : omslag(p);
-  const bilder = p.bilder.map(([f, t]) => `<figure><a href="media/${f}?v=17"><img src="media/${f}?v=17" alt="${t}" class="${bildklass(f)}" loading="lazy"></a><figcaption>${t}</figcaption></figure>`).join("");
+  const bilder = p.bilder.map(([f, t]) => `<figure><a href="media/${f}?v=18"><img src="media/${f}?v=18" alt="${t}" class="${bildklass(f)}" loading="lazy"></a><figcaption>${t}</figcaption></figure>`).join("");
   sida.innerHTML = `
   <header class="phuvud" style="--f:${p.farg};--t:${p.text}"><div class="inre">${topp}
     <nav class="vaxla" aria-label="Other projects">${pil(forra, "Previous", -1)}${pil(nasta, "Next", 1)}</nav>
-    <h1>${p.namn}</h1><p class="ingress">${p.kort}</p>${p.knapp ? `<a class="knapp" href="${p.knapp[1]}">${p.knapp[0]}</a>` : ""}<div class="stor">${media}</div></div></header>
+    <h1>${p.namn}</h1><p class="ingress">${p.kort}</p>${knapp ? `<a class="knapp" href="${knapp[1]}">${knapp[0]}</a>` : ""}<div class="stor">${media}</div></div></header>
   <main>
     <div class="pkropp inre">
       <div class="om">${p.om.map((t) => `<p>${t}</p>`).join("")}${p.not ? `<p class="not">${p.not}</p>` : ""}</div>
       <aside class="sida">
-        ${p.lankar.length ? `<div>${p.lankar.map(([t, u]) => `<a class="lank" href="${u}">${t}</a>`).join("")}</div>` : ""}
+        ${lankar.length ? `<div>${lankar.map(([t, u]) => `<a class="lank" href="${u}">${t}</a>`).join("")}</div>` : ""}
         ${p.fakta ? `<div><dl class="fakta">${p.fakta.map(([n, t]) => `<div><dt>${n}</dt><dd>${t}</dd></div>`).join("")}</dl></div>` : ""}
         <div><h2>Type and status</h2><p>${typrad(p)}</p></div>
         <div><h2>Built with</h2><p>${p.teknik.join(", ")}</p></div>
@@ -66,5 +71,5 @@ if (!p) {
     v.addEventListener("play", visa); v.addEventListener("pause", visa);
     b.addEventListener("click", () => { if (v.paused) { delete v.dataset.stopp; v.play(); } else { v.dataset.stopp = 1; v.pause(); } });
   }
-  if (p.spel) document.body.append(Object.assign(document.createElement("script"), { src: "rymden.js?v=17" }));
+  if (p.spel) document.body.append(Object.assign(document.createElement("script"), { src: "rymden.js?v=18" }));
 }
