@@ -67,12 +67,13 @@ const PROJEKT = [
     ],
     spel: true,
     om: [
-      "In the spring of 2391, a star goes out. By the autumn there is a hole in the sky, as large as a hand. Falk, the youngest pilot on the space station Aurora, takes the old ship in hangar nine to find out who is taking them.",
-      "The game has three parts that belong together. In space you fly through waves of enemies and build your ship with cards along the way. On the planets you land with up to four pilots and meet everybody who has lost something. In the dungeon you lead a party of four, one turn at a time. What you find in one part makes you stronger in the others.",
-      "The story is told as a comic. Ships, bosses and places are rendered in Blender by scripts, so a change can be run again for the whole game. It is free, has no ads and tells you by itself when there is a new version.",
+      "In the spring of 2391, a star goes out. By the autumn there is a hole in the sky, as large as a hand. The space station Aurora has one pilot left: Falk, with nine hundred hours in the simulator and not a single one outside it. In hangar nine stands an old ship that nobody is allowed to touch. Falk takes it, and flies out to find who is taking the stars.",
+      "It is three games that share one story. In space you fly through waves of enemies, build your ship from the cards you are offered and meet a new boss at the end of every stage. On the planets up to four pilots walk and fight by themselves, while you choose who goes, what they learn and when to use their strongest moves. The dungeon is in 3D and played in turns: you see what every enemy is about to do, and decide how your party answers.",
+      "You need all three, since what you find in one part makes you stronger in the others. Two rules have shaped the whole game. No planet and no floor is put together at random: every planet plays by a rule of its own, and every floor of the dungeon has its own map. And you grow by what you gather, so the game never makes itself easier because you lost.",
+      "Nearly everything you see and hear is made by scripts. Ships, bosses and planets are rendered in Blender, the story is a comic that gets its ink and dots in Python, and the music and sounds are synthesised. The dungeon runs on a small 3D engine of its own. To balance it all, simulated players go through the whole game and show where it gets too hard, too easy or too slow.",
     ],
-    fakta: [["3", "ways to play: space, planets and dungeon"], ["7", "galaxies with a handwritten story"]],
-    teknik: ["Kotlin", "Jetpack Compose", "Blender", "Python", "GitHub Actions"],
+    fakta: [["159", "stages in seven galaxies, each with its own boss"], ["15", "planets to land on"], ["35", "floors in the dungeon"], ["23", "pilots, among them a fox, a ghost and an octopus"]],
+    teknik: ["Kotlin", "Jetpack Compose", "OpenGL ES", "Blender", "Python", "GitHub Actions"],
     bilder: [
       ["spel-serie-missing_stars.webp", "The hole in the sky, from the intro."],
       ["spel-serie-hangar.webp", "Hangar nine and the ship nobody is allowed to touch."],
@@ -80,7 +81,7 @@ const PROJEKT = [
       ["spel-serie-city.webp", "The city after dark."],
     ],
     rad: { rubrik: "Some of the characters", filer: [["spel-cast-falk.webp", "Falk"], ["spel-cast-vega.webp", "Captain Vega"], ["spel-cast-echo.webp", "Echo"], ["spel-cast-pip.webp", "Pip"], ["spel-cast-okto.webp", "Okto"], ["spel-cast-nix.webp", "Nix"]] },
-    not: "Needs Android 8 or later. It isn't in Google Play, so Android asks whether your browser may install apps the first time.",
+    not: "Free, without ads, and it tells you by itself when there is a new version. Needs Android 8 or later. It isn't in Google Play, so Android asks whether your browser may install apps the first time.",
     lankar: [["How to install it", "https://github.com/Badwolfpup/star-thief#get-it"]],
   },
   {
