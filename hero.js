@@ -2,7 +2,7 @@
 (() => {
   const alla = SYNLIGA.filter((p) => p.hjalte), hero = document.getElementById("hero"), skarm = document.getElementById("skarmen"), val = document.getElementById("val"), paus = document.getElementById("paus");
   let nu = 0, stopp = matchMedia("(prefers-reduced-motion:reduce)").matches, syns = true;
-  skarm.innerHTML = alla.map((p) => `<video muted playsinline preload="none" poster="media/${p.hjalte.affisch}?v=14" src="media/${p.hjalte.fil}?v=14" width="960" height="540" aria-hidden="true"></video>`).join("");
+  skarm.innerHTML = alla.map((p) => `<video muted playsinline preload="none" poster="media/${p.hjalte.affisch}?v=15" src="media/${p.hjalte.fil}?v=15" width="960" height="540" aria-hidden="true"></video>`).join("");
   val.innerHTML = alla.map((p) => `<button type="button"><i></i>${p.namn}</button>`).join("");
   const filmer = [...skarm.children], knappar = [...val.children];
   const kor = () => { if (stopp || !syns) filmer[nu].pause(); else filmer[nu].play().catch(() => {}); paus.textContent = stopp ? "▶" : "❚❚"; paus.setAttribute("aria-label", stopp ? "Play" : "Pause"); };
