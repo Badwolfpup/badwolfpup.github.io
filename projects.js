@@ -143,7 +143,7 @@ const PROJEKT = [
   {
     slug: "gamba",
     namn: "Gamba",
-    kort: "Works out the odds in Sweden's football pools and builds the coupons, on the computer and on the phone.",
+    kort: "For people who play Stryktipset and Europatipset in Sweden: works out the odds and builds the coupons.",
     typer: ["windows", "mobile"], stor: true, status: "Free download",
     farg: "#10402a", text: "#d9f7b8",
     knapp: ["Download for Windows", "https://github.com/Badwolfpup/gamba/releases/latest/download/Gamba-win-Setup.exe"],
@@ -152,8 +152,9 @@ const PROJEKT = [
     film: { fil: "gamba-film.mp4", affisch: "gamba-film.webp", texter: [[0, "A round has 13 matches: home win, draw or away win. The app has built seven systems for it, one per row."], [7.4, "One of them: 495 combinations. Each match shows which outcomes are covered, what everyone else has picked and what the model thinks."], [14, "What the system promises. Matches of one colour belong together, with a rule such as one or two of three right."], [18.5, "A system of your own starts with the matches you are sure about."], [25.5, "The app fills in the rest, within 300 combinations. Its own choices are paler than yours."], [34.2, "While the matches are played: the current outcome is outlined, and a red cell is a match the system has lost."], [42.9, "Afterwards: how close every system came, round by round, and what it cost."], [49.4, "The same rounds on the phone, where systems can be built too. It syncs with the computer over the home network."]] },
     hjalte: { fil: "hero-gamba.mp4", affisch: "hero-gamba.webp" },
     om: [
-      "Stryktipset and Europatipset are Swedish football pools: guess the outcome of 13 matches. There are 1,594,323 possible rows, and everyone who gets all 13 right shares the same prize. So a good row is not only likely. It should also be one that few others have picked.",
-      "Gamba works out both. A statistical model learns how strong every team is in attack and defence from the results in 17 leagues, and gives each match its chances. The payout is estimated from how the public has picked and how much money is expected in the pool.",
+      "Gamba is made for two games, Stryktipset and Europatipset, and works with no others. They are football pools run by Svenska Spel, Sweden's state-owned betting company. So the app is in Swedish, and it is mainly of use to people who play in Sweden.",
+      "In both games you guess the outcome of 13 matches. There are 1,594,323 possible rows, and everyone who gets all 13 right shares the same prize. So a good row is not only likely. It should also be one that few others have picked.",
+      "The app works out how likely a row is and what it would pay. A statistical model learns how strong every team is in attack and defence from the results in 17 leagues, and gives each match its chances. The payout is estimated from how the public has picked and how much money is expected in the pool.",
       "From that it builds seven systems for each round, from 128 to about a thousand rows. It searches through many thousands of combinations for the one with the best chance of 13 right that still pays enough. You can also build a system of your own, set the matches you are sure about and let the app fill in the rest.",
       "During the matches it shows what each system still has left. Afterwards it fetches the result and keeps the statistics, so you can see how close the systems really come. It is a way to explore probability, not a way to earn money: 65 öre of every krona goes back to the players.",
       "It began as a web page with a server in Python and a database. Now it is one code base in TypeScript that runs as a Windows program and as an Android app, with no server at all. Even the phone trains the model itself. The new calculations were checked against the old ones, and no chance differed by more than 0.05 percentage points.",
@@ -167,7 +168,7 @@ const PROJEKT = [
       ["gamba-3.webp", "A round being played: two systems side by side, with the scores as they stand."],
       ["gamba-4.webp", "On the phone: the round, one system and the editor."],
     ],
-    not: "The rounds in the film and the pictures are made up. The app is in Swedish and never places a bet. Results come from football-data.co.uk and the rounds from Svenska Spel; the project has no connection to either. The Windows program isn't signed, so Windows may warn you the first time. Choose More info, then Run anyway. The Android app isn't in Google Play, so Android asks whether your browser may install apps.",
+    not: "The rounds in the film and the pictures are made up. The app is in Swedish, only covers Svenska Spel's Stryktipset and Europatipset, and never places a bet. Results come from football-data.co.uk and the rounds from Svenska Spel; the project has no connection to either. The Windows program isn't signed, so Windows may warn you the first time. Choose More info, then Run anyway. The Android app isn't in Google Play, so Android asks whether your browser may install apps.",
     lankar: [["The code on GitHub", "https://github.com/Badwolfpup/gamba"]],
   },
   {
