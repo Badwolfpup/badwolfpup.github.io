@@ -57,7 +57,7 @@ const PROJEKT = [
     kort: "An Android game in three parts, where somebody has taken the stars.",
     typer: ["mobile", "games"], stor: true, status: "Free download",
     farg: "#11173d", text: "#cfd9ff",
-    knapp: ["Get it for Android", "https://github.com/Badwolfpup/star-thief/releases/latest"],
+    knapp: ["Download for Android", "https://github.com/Badwolfpup/star-thief/releases/latest/download/star-thief.apk"],
     omslag: { bild: "spel-serie-empty_ships.webp", alt: "Comic panel from the game: empty ships coming out of a black hole" },
     hjalte: { fil: "hero-spel.mp4", affisch: "hero-spel.webp" },
     spelfilm: [
