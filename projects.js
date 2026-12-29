@@ -121,7 +121,7 @@ const PROJEKT = [
       "The leader of the group makes one plan for everyone and sends it out before the fight, where each player is only shown what concerns them. When it is time for everyone to protect themselves, the add-on picks the first ability that is ready from the player's own list. For two bosses so far, one click makes a first draft, based on how other groups have beaten them.",
       "When somebody dies, a window shows what killed them, whether it could have been avoided and what they still had left to use.",
       "During a boss fight the game doesn't tell add-ons how long is left until an ability is ready, and doesn't let them send anything to each other. So Crit Reminder times the player's abilities itself and learns how long each one takes. If a healer dies, every player's copy can work out a new plan on its own, by the same rules.",
-      "Everything on the screen is drawn in code, without any other libraries, and the tests run the whole add-on outside the game, against a simulated version of its interface. The code is open, under the MIT license.",
+      "The buttons, windows and timelines are drawn in code, without any other libraries, and the tests run the whole add-on outside the game, against a simulated version of its interface. The code is open, under the MIT license.",
     ],
     teknik: ["Lua", "Python", "xAI text-to-speech"],
     bilder: [
