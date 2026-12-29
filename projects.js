@@ -86,7 +86,7 @@ const PROJEKT = [
   {
     slug: "logcraft",
     namn: "LogCraft",
-    kort: "Shows World of Warcraft raiders what killed them and which gear to go for.",
+    kort: "Shows World of Warcraft players why they lost, and what would make them stronger.",
     typer: ["windows"], stor: true, status: "Free download",
     farg: "#1f646e", text: "#fbe6bd",
     knapp: ["Download for Windows", "https://github.com/Badwolfpup/LogCraft/releases/latest/download/LogCraft-win-Setup.exe"],
@@ -94,10 +94,11 @@ const PROJEKT = [
     film: { fil: "logcraft-film.mp4", affisch: "logcraft-film.webp", texter: [[0, "The recorded evenings. This group of 20 tried the same boss 27 times without winning."], [5, "The last attempt: who died first, how their health moved and what they still had left to use."], [14, "One click replays the moment on a map, with every player's position."], [21, "The same replay for the second death."], [27, "The whole evening: every player in every attempt, and what killed people most often."], [34, "The spells that have to be interrupted: 74 of 76 were stopped, and by whom."], [38, "One player's damage beside logs from others who beat the same boss."], [44, "The game gives one reward a week to choose. The app has simulated them all and says which one to take."], [49, "Which bosses to go for next, by how much they would improve this character."]] },
     hjalte: { fil: "hero-logcraft.mp4", affisch: "hero-logcraft.webp" },
     om: [
-      "After a failed boss attempt you want to know why. LogCraft reads the game's combat log on your own computer and shows the first deaths side by side, what each player had left to use and a replay of what happened, on a map or in your own video.",
-      "It also looks at the whole night: what killed you, how every player did in every attempt, who stopped which spell and which ones got through. A raid night can be shared with the guild, live or afterwards, so that everyone can look at it in the app. Nothing is shared unless you turn it on.",
-      "The other half is simulations with SimulationCraft. It compares talents, the gear in your bags and the items in your Great Vault, and finds the bosses and drops that would give you the most.",
-      "The app updates itself. It also fetches the latest SimulationCraft from a separate repository, where a new version is tested and published every night.",
+      "In World of Warcraft, 20 people can spend a whole evening on the same boss and lose every time. The game writes down everything that happens, and the 27 attempts in the film come to three million lines of text. LogCraft reads them on your own computer and shows what went wrong.",
+      "For each attempt you see the first deaths side by side: what killed each player, which life-saving abilities they had ready but never used, and a replay on a map or in your own video. The log doesn't say what was ready. The app works it out from each player's talents and what they had already used.",
+      "You can also go through the whole evening: what killed people most often, who stopped which spell, and where you lost damage compared with others who beat the same boss. So far that comparison covers one boss. An evening can be shared with the group, live or afterwards, but nothing is shared unless you turn it on.",
+      "The other half of the app is about what to improve. It simulates fights with SimulationCraft, an open source program, to compare talents and gear, and ranks the bosses by how much their rewards would help you. The strength of an item is always simulated, never guessed.",
+      "The app updates itself, and SimulationCraft with it. A nightly job in a separate repository tests each new version of SimulationCraft before the app can download it.",
     ],
     teknik: ["C#", ".NET 10", "WinUI 3", "xUnit", "SimulationCraft", "Velopack", "Cloudflare Workers"],
     bilder: [
