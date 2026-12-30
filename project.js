@@ -26,7 +26,7 @@ if (!p) {
   sida.innerHTML = `
   <header class="phuvud" style="--f:${p.farg};--t:${p.text}"><div class="inre">${topp}
     <nav class="vaxla" aria-label="Other projects">${pil(forra, "Previous", -1)}${pil(nasta, "Next", 1)}</nav>
-    <h1>${p.namn}</h1><p class="ingress">${p.kort}</p>${knapp ? `<div class="knappar">${[knapp, ...(p.fler || [])].map(([t, u]) => `<a class="knapp" href="${u}">${t}</a>`).join("")}</div>` : ""}${p.steg ? `<ol class="steg">${p.steg.map((t) => `<li>${t}</li>`).join("")}</ol>` : ""}<div class="stor">${media}</div></div></header>
+    <h1>${p.namn}</h1><p class="ingress">${p.kort}</p>${knapp ? `<div class="knappar">${[knapp, ...(p.fler || [])].map(([t, u]) => `<a class="knapp" href="${u}">${t}</a>`).join("")}</div>` : ""}${p.steg ? `<section class="steg"><h2>How to install it</h2><ol>${p.steg.lista.map((t) => `<li>${t}</li>`).join("")}</ol><p>${p.steg.not}</p></section>` : ""}<div class="stor">${media}</div></div></header>
   <main>
     <div class="pkropp inre">
       <div class="om">${p.om.map((t) => `<p>${t}</p>`).join("")}${p.not ? `<p class="not">${p.not}</p>` : ""}</div>
