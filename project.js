@@ -15,18 +15,20 @@ if (!p) {
   // The main button fits the device, and the other download becomes the first link.
   // Android tablets often say that they are Linux computers, but they have a touch screen.
   const android = /Android/.test(navigator.userAgent) || (/Linux/.test(navigator.userAgent) && navigator.maxTouchPoints > 0);
+  // iPads say that they are Macs, but no Mac has a touch screen.
+  const mobil = android || /iPhone|iPad/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 0);
   const [knapp, andra] = p.knappAndroid && android ? [p.knappAndroid, p.knapp] : [p.knapp, p.knappAndroid];
   const lankar = andra ? [andra, ...p.lankar] : p.lankar;
   const media = p.youtube
     ? `<div class="yt"><iframe src="https://www.youtube-nocookie.com/embed/${p.youtube}" title="Film about ${p.namn}" allowfullscreen loading="lazy"></iframe></div>`
-    : p.film ? `<video controls playsinline preload="none" poster="media/${p.film.affisch}?v=21" src="media/${p.film.fil}?v=21" width="1280" height="720"${p.film.texter ? " muted loop" : ""}></video>${p.film.texter ? `<p class="filmtext" aria-live="off">${p.film.texter[0][1]}</p>` : ""}`
-    : p.spelfilm ? `<div class="telefoner">${p.spelfilm.map((s) => `<figure><video muted loop playsinline preload="none" poster="media/${s.affisch}?v=21" src="media/${s.fil}?v=21" width="540" height="1080" aria-label="Recording from ${p.namn}: ${s.namn}"></video><button type="button" class="paus" aria-label="Play ${s.namn}">▶</button><figcaption><b>${s.namn}</b>${s.text}</figcaption></figure>`).join("")}</div>`
+    : p.film ? `<video controls playsinline preload="none" poster="media/${p.film.affisch}?v=22" src="media/${p.film.fil}?v=22" width="1280" height="720"${p.film.texter ? " muted loop" : ""}></video>${p.film.texter ? `<p class="filmtext" aria-live="off">${p.film.texter[0][1]}</p>` : ""}`
+    : p.spelfilm ? `<div class="telefoner">${p.spelfilm.map((s) => `<figure><video muted loop playsinline preload="none" poster="media/${s.affisch}?v=22" src="media/${s.fil}?v=22" width="540" height="1080" aria-label="Recording from ${p.namn}: ${s.namn}"></video><button type="button" class="paus" aria-label="Play ${s.namn}">▶</button><figcaption><b>${s.namn}</b>${s.text}</figcaption></figure>`).join("")}</div>`
     : omslag(p);
-  const bilder = p.bilder.map(([f, t]) => `<figure><a href="media/${f}?v=21"><img src="media/${f}?v=21" alt="${t}" class="${bildklass(f)}" loading="lazy"></a><figcaption>${t}</figcaption></figure>`).join("");
+  const bilder = p.bilder.map(([f, t]) => `<figure><a href="media/${f}?v=22"><img src="media/${f}?v=22" alt="${t}" class="${bildklass(f)}" loading="lazy"></a><figcaption>${t}</figcaption></figure>`).join("");
   sida.innerHTML = `
   <header class="phuvud" style="--f:${p.farg};--t:${p.text}"><div class="inre">${topp}
     <nav class="vaxla" aria-label="Other projects">${pil(forra, "Previous", -1)}${pil(nasta, "Next", 1)}</nav>
-    <h1>${p.namn}</h1><p class="ingress">${p.kort}</p>${knapp ? `<div class="knappar">${[knapp, ...(p.fler || [])].map(([t, u]) => `<a class="knapp" href="${u}">${t}</a>`).join("")}</div>` : ""}${p.steg ? `<section class="steg"><h2>How to install it</h2><ol>${p.steg.lista.map((t) => `<li>${t}</li>`).join("")}</ol><p>${p.steg.not}</p></section>` : ""}<div class="stor">${media}</div></div></header>
+    <h1>${p.namn}</h1><p class="ingress">${p.kort}</p>${p.baraDator && mobil ? `<p class="ejmobil"><b>You can’t download this on a phone or tablet.</b> ${p.namn} only works on a computer, so open this page there to get it.</p>` : knapp ? `<div class="knappar">${[knapp, ...(p.fler || [])].map(([t, u]) => `<a class="knapp" href="${u}">${t}</a>`).join("")}</div>` : ""}${p.steg ? `<section class="steg"><h2>How to install it</h2><ol>${p.steg.lista.map((t) => `<li>${t}</li>`).join("")}</ol><p>${p.steg.not}</p></section>` : ""}<div class="stor">${media}</div></div></header>
   <main>
     <div class="pkropp inre">
       <div class="om">${p.om.map((t) => `<p>${t}</p>`).join("")}${p.not ? `<p class="not">${p.not}</p>` : ""}</div>
@@ -71,5 +73,5 @@ if (!p) {
     v.addEventListener("play", visa); v.addEventListener("pause", visa);
     b.addEventListener("click", () => { if (v.paused) { delete v.dataset.stopp; v.play(); } else { v.dataset.stopp = 1; v.pause(); } });
   }
-  if (p.spel) document.body.append(Object.assign(document.createElement("script"), { src: "rymden.js?v=21" }));
+  if (p.spel) document.body.append(Object.assign(document.createElement("script"), { src: "rymden.js?v=22" }));
 }

@@ -7,6 +7,7 @@
   dold      true = hidden everywhere on the site (optional)
   knapp     [text, address] for the main button, such as a download (optional)
   fler      [[text, address]] more buttons beside knapp, when there is more than one file (optional)
+  baraDator true = phones and tablets see a line about that instead of the buttons (optional)
   steg      { lista: [text], not } box with the steps to install, below the buttons (optional)
   knappAndroid  [text, address] shown instead of knapp on Android; the other one becomes a link (optional)
   hjalte    { fil, affisch } short clip without sound for the top of the start page (optional)
@@ -122,6 +123,7 @@ const PROJEKT = [
     farg: "#3a1b57", text: "#ffe08a",
     knapp: ["Download the add-on", "https://github.com/Badwolfpup/CritReminder/releases/latest/download/CritReminder.zip"],
     fler: [["Download the sounds", "https://github.com/Badwolfpup/CritReminder/releases/download/sounds/CritReminder-sounds.zip"]],
+    baraDator: true,
     steg: {
       lista: [
         "Close the game and open its folder for add-ons. It is usually <code>C:\\<wbr>Program Files (x86)\\<wbr>World of Warcraft\\<wbr>_retail_\\<wbr>Interface\\<wbr>AddOns</code>.",
