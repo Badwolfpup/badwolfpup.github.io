@@ -128,7 +128,7 @@ const PROJEKT = [
       lista: [
         "Close the game and open its folder for add-ons. It is usually <code>C:\\<wbr>Program Files (x86)\\<wbr>World of Warcraft\\<wbr>_retail_\\<wbr>Interface\\<wbr>AddOns</code>.",
         "Unpack <b>CritReminder.zip</b> into the <b>AddOns</b> folder.",
-        "Then unpack <b>CritReminder-sounds.zip</b> into the same <b>AddOns</b> folder. The sounds end up in the right place by themselves.",
+        "Then unpack <b>CritReminder-sounds.zip</b> into the same <b>AddOns</b> folder. Do not unpack it into the <b>CritReminder</b> folder: the sounds end up there by themselves.",
         "Start the game and write <code>/cr</code> in chat, or click the minimap button. The first time, a short tour shows you around.",
       ],
       not: "<b>Extract All</b> in Windows suggests a new folder named after the zip file. Choose the <b>AddOns</b> folder itself instead, both times.",
