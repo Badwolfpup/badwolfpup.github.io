@@ -95,6 +95,7 @@ const PROJEKT = [
     typer: ["windows"], stor: true, status: "Free download",
     farg: "#1f646e", text: "#fbe6bd",
     knapp: ["Download for Windows", "https://github.com/Badwolfpup/LogCraft/releases/latest/download/LogCraft-win-Setup.exe"],
+    baraDator: true,
     omslag: { logga: true },
     film: { fil: "logcraft-film.mp4", affisch: "logcraft-film.webp", texter: [[0, "The recorded evenings. This group of 20 tried the same boss 27 times without winning."], [5, "The last attempt: who died first, how their health moved and what they still had left to use."], [14, "One click replays the moment on a map, with every player's position."], [21, "The same replay for the second death."], [27, "The whole evening: every player in every attempt, and what killed people most often."], [34, "The spells that have to be interrupted: 74 of 76 were stopped, and by whom."], [38, "One player's damage beside logs from others who beat the same boss."], [44, "The game gives one reward a week to choose. The app has simulated them all and says which one to take."], [49, "Which bosses to go for next, by how much they would improve this character."]] },
     hjalte: { fil: "hero-logcraft.mp4", affisch: "hero-logcraft.webp" },
