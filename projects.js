@@ -6,6 +6,8 @@
   stor      true = large card, built with AI. Without it = the list "Projects I coded myself"
   dold      true = hidden everywhere on the site (optional)
   knapp     [text, address] for the main button, such as a download (optional)
+  fler      [[text, address]] more buttons beside knapp, when there is more than one file (optional)
+  steg      [text] numbered steps shown below the buttons (optional)
   knappAndroid  [text, address] shown instead of knapp on Android; the other one becomes a link (optional)
   hjalte    { fil, affisch } short clip without sound for the top of the start page (optional)
   spelfilm  [{ fil, affisch, namn, text }] upright recordings from a phone (optional)
@@ -118,7 +120,13 @@ const PROJEKT = [
     kort: "Tells World of Warcraft players what to press, and when.",
     typer: ["games"], stor: true, status: "Free download, coming soon to CurseForge",
     farg: "#3a1b57", text: "#ffe08a",
-    knapp: ["Download from GitHub", "https://github.com/Badwolfpup/CritReminder#install"],
+    knapp: ["Download the add-on", "https://github.com/Badwolfpup/CritReminder/releases/latest/download/CritReminder.zip"],
+    fler: [["Download the sounds", "https://github.com/Badwolfpup/CritReminder/releases/download/sounds/CritReminder-sounds.zip"]],
+    steg: [
+      "Download both files and close the game. Unpack the add-on into the game's <b>AddOns</b> folder, usually <code>C:\\<wbr>Program Files (x86)\\<wbr>World of Warcraft\\<wbr>_retail_\\<wbr>Interface\\<wbr>AddOns</code>.",
+      "Then unpack the sounds into the same <b>AddOns</b> folder. If Windows suggests a new folder, choose <b>AddOns</b> itself, both times.",
+      "Start the game and write <code>/cr</code> in chat. A short tour shows you around.",
+    ],
     omslag: { bild: "critreminder-2.webp", alt: "Reminders in the game, with the seconds counted down" },
     film: { fil: "critreminder-film.mp4", affisch: "critreminder-film.webp", texter: [[0, "A player's own abilities, sorted by what they are for. Each one can have its own voice and countdown."], [7, "Moved earlier in the list, an ability is suggested sooner."], [12, "A plan of the player's own: which ability to use at which second of the fight."], [15, "The same plan while playing. The next thing to do is counted down, and the small icons show what comes after it."], [27, "After a death: what killed the player, and what was ready but never used."], [34, "Now the leader of the group. One click makes a plan for the whole group."], [38, "The draft, based on how 50 other groups beat the same boss. Each row is a player."], [45, "The plan is saved under a name."], [48, "Everything in it can be changed, down to the second."], [53, "The same plan for the next stage of the fight."]] },
     hjalte: { fil: "hero-critreminder.mp4", affisch: "hero-critreminder.webp" },
@@ -138,7 +146,7 @@ const PROJEKT = [
       ["critreminder-4.webp", "A plan for the whole group, made with one click: who uses what, and when."],
     ],
     not: "All players in the film and the pictures have made-up names. The add-on is still being tested, and some of the newest parts haven't been tried in a real raid yet.",
-    lankar: [["Read more and see the code", "https://github.com/Badwolfpup/CritReminder"]],
+    lankar: [["The code on GitHub", "https://github.com/Badwolfpup/CritReminder"]],
   },
   {
     slug: "gamba",
