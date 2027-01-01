@@ -1,6 +1,6 @@
 # Portfolio
 
-The site at https://badwolfpup.github.io/. Plain HTML, CSS and JavaScript with no build step: what is pushed to `main` is published.
+The site at https://badwolfpup.com (and https://badwolfpup.github.io/). Plain HTML, CSS and JavaScript with no build step: what is pushed to `main` is published.
 
 - **Add or change a project:** `projects.js`. The top of the file explains each field.
 - **Pictures and film:** put them in `media/`. A YouTube video is added with the `youtube` field.
