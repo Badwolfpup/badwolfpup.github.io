@@ -218,3 +218,12 @@ footer .kontakt{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);g
 .kontakt h2{max-width:15ch}
 .kontakt .knapp{margin:1.5rem 0 1rem}
 @media(max-width:800px){.ommig,footer .kontakt{grid-template-columns:minmax(0,1fr)}.kontakt h2{max-width:none}}
+
+/* Discord */
+.discord{background:#dfe3ff;padding-block:clamp(2.5rem,5vw,4rem)}
+.discord .inre{display:flex;flex-wrap:wrap;gap:1.5rem 3rem;justify-content:space-between;align-items:center}
+.discord p{margin-top:.8rem;max-width:36rem;text-wrap:balance}
+.discord .knapp{margin:0;background:#4752c4;color:#fff}
+.discord .knapp:hover{background:#3a44a8}
+.topp>a,.topp nav{white-space:nowrap}
+@media(max-width:420px){.topp{font-size:min(1.05rem,4.6vw)}.topp b{font-size:1.1em}.topp nav a{padding-left:.75rem}}
