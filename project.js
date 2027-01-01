@@ -19,12 +19,15 @@ if (!p) {
   const mobil = android || /iPhone|iPad/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 0);
   const [knapp, andra] = p.knappAndroid && android ? [p.knappAndroid, p.knapp] : [p.knapp, p.knappAndroid];
   const lankar = andra ? [andra, ...p.lankar] : p.lankar;
+  // A program for Windows is no use on a phone, nor an app for Android on an iPhone: it is seen, but can't be fetched there.
+  const fil = ([t, u], gar, annars) => gar ? `<a class="fil" href="${u}">${t}</a>` : `<span class="fil av" role="link" aria-disabled="true">${t}<small>${annars}</small></span>`;
+  const filer = p.filer ? `<div class="filer"><h2>${p.filer.rubrik}</h2><p>${p.filer.text}</p>${fil(p.filer.windows, !mobil, "Open this page on a computer to get it")}${fil(p.filer.android, android || !mobil, "Needs an Android phone")}</div>` : "";
   const media = p.youtube
     ? `<div class="yt"><iframe src="https://www.youtube-nocookie.com/embed/${p.youtube}" title="Film about ${p.namn}" allowfullscreen loading="lazy"></iframe></div>`
-    : p.film ? `<video controls playsinline preload="none" poster="media/${p.film.affisch}?v=24" src="media/${p.film.fil}?v=24" width="1280" height="720"${p.film.texter ? " muted loop" : ""}></video>${p.film.texter ? `<p class="filmtext" aria-live="off">${p.film.texter[0][1]}</p>` : ""}`
-    : p.spelfilm ? `<div class="telefoner">${p.spelfilm.map((s) => `<figure><video muted loop playsinline preload="none" poster="media/${s.affisch}?v=24" src="media/${s.fil}?v=24" width="540" height="1080" aria-label="Recording from ${p.namn}: ${s.namn}"></video><button type="button" class="paus" aria-label="Play ${s.namn}">▶</button><figcaption><b>${s.namn}</b>${s.text}</figcaption></figure>`).join("")}</div>`
+    : p.film ? `<video controls playsinline preload="none" poster="media/${p.film.affisch}?v=25" src="media/${p.film.fil}?v=25" width="1280" height="720"${p.film.texter ? " muted loop" : ""}></video>${p.film.texter ? `<p class="filmtext" aria-live="off">${p.film.texter[0][1]}</p>` : ""}`
+    : p.spelfilm ? `<div class="telefoner">${p.spelfilm.map((s) => `<figure><video muted loop playsinline preload="none" poster="media/${s.affisch}?v=25" src="media/${s.fil}?v=25" width="540" height="1080" aria-label="Recording from ${p.namn}: ${s.namn}"></video><button type="button" class="paus" aria-label="Play ${s.namn}">▶</button><figcaption><b>${s.namn}</b>${s.text}</figcaption></figure>`).join("")}</div>`
     : omslag(p);
-  const bilder = p.bilder.map(([f, t]) => `<figure><a href="media/${f}?v=24"><img src="media/${f}?v=24" alt="${t}" class="${bildklass(f)}" loading="lazy"></a><figcaption>${t}</figcaption></figure>`).join("");
+  const bilder = p.bilder.map(([f, t]) => `<figure><a href="media/${f}?v=25"><img src="media/${f}?v=25" alt="${t}" class="${bildklass(f)}" loading="lazy"></a><figcaption>${t}</figcaption></figure>`).join("");
   sida.innerHTML = `
   <header class="phuvud" style="--f:${p.farg};--t:${p.text}"><div class="inre">${topp}
     <nav class="vaxla" aria-label="Other projects">${pil(forra, "Previous", -1)}${pil(nasta, "Next", 1)}</nav>
@@ -33,6 +36,7 @@ if (!p) {
     <div class="pkropp inre">
       <div class="om">${p.om.map((t) => `<p>${t}</p>`).join("")}${p.not ? `<p class="not">${p.not}</p>` : ""}</div>
       <aside class="sida">
+        ${filer}
         ${lankar.length ? `<div>${lankar.map(([t, u]) => `<a class="lank" href="${u}">${t}</a>`).join("")}</div>` : ""}
         ${p.fakta ? `<div><dl class="fakta">${p.fakta.map(([n, t]) => `<div><dt>${n}</dt><dd>${t}</dd></div>`).join("")}</dl></div>` : ""}
         <div><h2>Type and status</h2><p>${typrad(p)}</p></div>
@@ -73,5 +77,5 @@ if (!p) {
     v.addEventListener("play", visa); v.addEventListener("pause", visa);
     b.addEventListener("click", () => { if (v.paused) { delete v.dataset.stopp; v.play(); } else { v.dataset.stopp = 1; v.pause(); } });
   }
-  if (p.spel) document.body.append(Object.assign(document.createElement("script"), { src: "rymden.js?v=24" }));
+  if (p.spel) document.body.append(Object.assign(document.createElement("script"), { src: "rymden.js?v=25" }));
 }

@@ -7,6 +7,8 @@
   dold      true = hidden everywhere on the site (optional)
   knapp     [text, address] for the main button, such as a download (optional)
   fler      [[text, address]] more buttons beside knapp, when there is more than one file (optional)
+  filer     { rubrik, text, windows: [text, address], android: [text, address] } downloads in a box at the top of the
+            right column. One that the device can't use is shown grey and can't be pressed (optional)
   baraDator true = phones and tablets see a line about that instead of the buttons (optional)
   steg      { lista: [text], not } box with the steps to install, below the buttons (optional)
   knappAndroid  [text, address] shown instead of knapp on Android; the other one becomes a link (optional)
@@ -216,23 +218,38 @@ const PROJEKT = [
   },
   {
     slug: "receptbanken",
-    namn: "Receptbanken",
-    kort: "Recipes with every calorie worked out, a weekly plan and a shopping list on your phone.",
-    typer: ["web", "mobile"], stor: true, status: "Demo available",
+    namn: "Recipe Bank",
+    kort: "Take a photo of a recipe, and your own AI turns it into yours, with every calorie worked out.",
+    typer: ["windows", "mobile"], stor: true, status: "Free, open source",
     farg: "#dcebdd", text: "#1f4a37",
-    omslag: { bild: "rec.webp", alt: "Receptbanken's start page with tonight's dinner" },
+    knapp: ["See it on GitHub", "https://github.com/Badwolfpup/receptbanken"],
+    filer: {
+      rubrik: "Without AI", text: "The same app, finished and ready to install. You add the recipes by hand.",
+      windows: ["Download for Windows", "https://github.com/Badwolfpup/receptbanken/releases/latest/download/Receptbanken-win-Setup.exe"],
+      android: ["Download for Android", "https://github.com/Badwolfpup/receptbanken/releases/latest/download/Receptbanken.apk"],
+    },
+    omslag: { bild: "receptbanken-start.webp", alt: "Recipe Bank's start page: tonight's dinner with its calories, and the rest of the week below" },
+    hjalte: { fil: "receptbanken-hjalte.mp4", affisch: "receptbanken-hjalte.webp" },
+    film: { fil: "receptbanken.mp4", affisch: "receptbanken-film.webp", texter: [[0, "A recipe card, photographed."], [2.3, "You give the picture to your AI. A link or some text works too."], [7.2, "It reads the card, finds the ingredients among the groceries and writes the steps. The waiting is cut out here."], [9.6, "Done in 23 seconds, for 5 US cents. It took single cream instead of double, and lets you decide."], [12.9, "You pick a photo."], [15.6, "The finished recipe. The AI chose the ingredients, and the app worked out the calories."], [24.4, "Now a wish: lighter, and there is rice at home but no potatoes."], [31.8, "Only what would change is shown. 620 kcal becomes 538, and nothing is saved until you say so."], [39.5, "Cooking, one step at a time. The step for the potatoes is now one for the rice."], [46.7, "The week, and a shopping list that adds up five dinners."], [55.2, "All of it is on the phone too, in large type and with timers."], [63.0, "Tick off what you have at home. The rest is sorted by aisle in the shop."]] },
     om: [
-      "Receptbanken, Swedish for “the recipe bank”, works out nutrition gram by gram, with figures from the Swedish Food Agency and from the labels in the shop. Change a product or an amount and everything is recalculated at once.",
-      "The week is planned on the computer, and the shopping list comes along to the shop in an Android app. Everything is stored on your own computer, with no account and no cloud. New recipes are added by an AI assistant that gets its instructions from the project.",
+      "Most recipes are not quite what you want. They are for six people, or too heavy, or need something you don't have at home. Recipe Bank lets an AI sort that out. You give it a recipe, and it comes back as one of your own.",
+      "The recipe can be a photo of a handwritten card, a page in a cookbook, a link or some text. The AI reads it, finds every ingredient among the groceries and writes the steps. Later you can ask for a change, such as lighter, another meat or rice instead of potatoes. You see only what would be different, and nothing is saved until you say so.",
+      "The AI never counts anything. It chooses, and the app does the arithmetic, gram by gram, with figures from national food tables and the labels on packets. It also checks the answer, and sends it back to the AI if something doesn't add up. Language models are good at reading recipes and bad at adding up fifteen ingredients.",
+      "The recipes then go into the week, and the week becomes a shopping list. Three dishes with onions give one line with onions, and chicken is counted in packs. The phone has all of it, and works without the computer: one step at a time while you cook, with timers, and the list in the shop.",
+      "No AI is built in. You fetch the project and give it to the AI tool you already use, such as Claude Code or Codex. There are instructions in the project that are written for the AI. It picks a model, connects it with your own key and builds the program and the phone app. You pay the AI service for each question: about 5 to 20 US cents for a recipe when I tried it.",
+      "Everything is stored on your own computer and phone, with no account and no cloud. The two sync over the home network, encrypted.",
+      "It speaks six languages: English, Swedish, German, French, Spanish and Italian. Each one has its own country's food table, groceries, shop and measures, and knows that a British recipe says 300ml double cream where a Swedish one says 3 dl vispgrädde.",
     ],
-    teknik: ["React", "TypeScript", "Vite", "Node.js", "Capacitor", "Android"],
+    fakta: [["6", "languages, each with its own country's groceries"], ["23", "seconds from photo to finished recipe in the film"], ["5", "US cents was what that recipe cost to make"], ["0", "accounts and servers"]],
+    teknik: ["TypeScript", "React 19", "Electron", "Capacitor", "Android", "Claude API", "Vite", "Velopack"],
     bilder: [
-      ["rec2.webp", "The week, with calories for every evening."],
-      ["rec3.webp", "A recipe with its portion worked out."],
+      ["receptbanken-recept.webp", "The recipe that came out of the photo."],
+      ["receptbanken-forslag.webp", "A change: lighter, and with rice. The old ingredients are struck out."],
+      ["receptbanken-vecka.webp", "The week, with calories for every evening."],
+      ["receptbanken-telefon.webp", "On the phone: the week, a step with a timer, and the shopping list."],
     ],
-    not: "The app and the demo are in Swedish.",
-    knapp: ["Try the demo", "https://badwolfpup.github.io/receptbanken/"],
-    lankar: [["The code on GitHub", "https://github.com/Badwolfpup/receptbanken"]],
+    not: "The film shows the real app and real answers from Claude, and the waiting is cut out. The recipes are made for the film, and the food photos come from Pexels. The downloads here have no AI in them: that version is built from the project on GitHub. The Windows program isn't signed, so Windows may warn you the first time. Choose More info, then Run anyway. The Android app isn't in Google Play, so Android asks whether your browser may install apps. In Windows and on the phone the app goes by its Swedish name, Receptbanken.",
+    lankar: [],
   },
   {
     slug: "into-the-depths",

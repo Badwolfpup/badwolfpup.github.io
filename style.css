@@ -84,6 +84,10 @@ footer .knapp{margin:0}
 .pkropp .om{display:grid;gap:1.2rem;font-size:1.22rem;max-width:62ch;align-content:start}
 .sida h2{font-size:1.15rem;letter-spacing:-.01em;margin-bottom:.5rem}
 .sida>div+div{margin-top:1.8rem}
+.filer .fil{display:block;margin-top:.7rem;padding:.7rem 1rem;border:1.5px solid var(--bla);border-radius:.5rem;color:var(--bla);font-weight:600;text-decoration:none}
+.filer a.fil:hover{background:color-mix(in srgb,var(--bla) 10%,transparent)}
+.filer .av{border-color:currentColor;border-style:dashed;color:inherit;opacity:.62;cursor:not-allowed}
+.filer .av small{display:block;font-weight:400;font-size:.85em}
 .sida .lank{display:block;color:var(--bla);font-weight:600;text-underline-offset:.2em;padding:.35rem 0}
 .fakta{display:grid;gap:.8rem;margin:0}
 .fakta div{display:grid;grid-template-columns:6.2rem 1fr;gap:.8rem;align-items:baseline}
