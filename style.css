@@ -199,3 +199,22 @@ figcaption,.not{color:var(--dis);font-size:1rem;margin-top:.6rem}
   .vaxla a:hover span,.vaxla a:focus-visible span{opacity:1;transition:opacity .15s}
 }
 @media(prefers-reduced-motion:no-preference){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation-duration:.45s}}
+
+/* About me */
+.knapp.tunn{background:none;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+.knapp.tunn:hover{background:#fff2}
+footer .knappar{margin:0}
+footer h2{max-width:20ch}
+.topp>a{padding:.6rem 0}
+.topp>a:hover{text-decoration:underline;text-underline-offset:.3em}
+.vagg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(.6rem,1.2vw,1rem)}
+.vagg a{display:block;border-radius:.7rem;overflow:hidden;aspect-ratio:16/9;background:#0008}
+.vagg img{width:100%;height:100%;object-fit:cover;object-position:top;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.vagg a:hover img{transform:scale(1.04)}
+.ommig{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(2.5rem,6vw,6rem);padding-block:clamp(3.5rem,8vw,6.5rem)}
+.ommig p{margin-top:1.2rem;max-width:36rem;font-size:clamp(1.15rem,1.5vw,1.3rem)}
+.ommig a{color:var(--bla);font-weight:600;text-underline-offset:.2em}
+footer .kontakt{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:2rem clamp(2rem,6vw,6rem);align-items:start}
+.kontakt h2{max-width:15ch}
+.kontakt .knapp{margin:1.5rem 0 1rem}
+@media(max-width:800px){.ommig,footer .kontakt{grid-template-columns:minmax(0,1fr)}.kontakt h2{max-width:none}}

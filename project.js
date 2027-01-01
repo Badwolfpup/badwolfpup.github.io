@@ -4,7 +4,7 @@ const FLYTTAT = { "space-hunt": "star-thief" };
 const sokt = new URLSearchParams(location.search).get("p");
 const p = stora.find((x) => x.slug === (FLYTTAT[sokt] || sokt));
 const sida = document.getElementById("sida");
-const topp = `<div class="topp"><a href="index.html"><b>Adam Folke</b></a><nav><a href="index.html#projects">All projects</a></nav></div>`;
+const topp = `<div class="topp"><a href="about.html"><b>About me</b></a><nav><a href="index.html#projects">All projects</a></nav></div>`;
 
 if (!p) {
   sida.innerHTML = `<main class="inre">${topp}<h1>This project does not exist.</h1><p><a href="index.html#projects">See all projects</a></p></main>`;
@@ -24,10 +24,10 @@ if (!p) {
   const filer = p.filer ? `<div class="filer"><h2>${p.filer.rubrik}</h2><p>${p.filer.text}</p>${fil(p.filer.windows, !mobil, "Open this page on a computer to get it")}${fil(p.filer.android, android || !mobil, "Needs an Android phone")}</div>` : "";
   const media = p.youtube
     ? `<div class="yt"><iframe src="https://www.youtube-nocookie.com/embed/${p.youtube}" title="Film about ${p.namn}" allowfullscreen loading="lazy"></iframe></div>`
-    : p.film ? `<video controls playsinline preload="none" poster="media/${p.film.affisch}?v=25" src="media/${p.film.fil}?v=25" width="1280" height="720"${p.film.texter ? " muted loop" : ""}></video>${p.film.texter ? `<p class="filmtext" aria-live="off">${p.film.texter[0][1]}</p>` : ""}`
-    : p.spelfilm ? `<div class="telefoner">${p.spelfilm.map((s) => `<figure><video muted loop playsinline preload="none" poster="media/${s.affisch}?v=25" src="media/${s.fil}?v=25" width="540" height="1080" aria-label="Recording from ${p.namn}: ${s.namn}"></video><button type="button" class="paus" aria-label="Play ${s.namn}">▶</button><figcaption><b>${s.namn}</b>${s.text}</figcaption></figure>`).join("")}</div>`
+    : p.film ? `<video controls playsinline preload="none" poster="media/${p.film.affisch}?v=26" src="media/${p.film.fil}?v=26" width="1280" height="720"${p.film.texter ? " muted loop" : ""}></video>${p.film.texter ? `<p class="filmtext" aria-live="off">${p.film.texter[0][1]}</p>` : ""}`
+    : p.spelfilm ? `<div class="telefoner">${p.spelfilm.map((s) => `<figure><video muted loop playsinline preload="none" poster="media/${s.affisch}?v=26" src="media/${s.fil}?v=26" width="540" height="1080" aria-label="Recording from ${p.namn}: ${s.namn}"></video><button type="button" class="paus" aria-label="Play ${s.namn}">▶</button><figcaption><b>${s.namn}</b>${s.text}</figcaption></figure>`).join("")}</div>`
     : omslag(p);
-  const bilder = p.bilder.map(([f, t]) => `<figure><a href="media/${f}?v=25"><img src="media/${f}?v=25" alt="${t}" class="${bildklass(f)}" loading="lazy"></a><figcaption>${t}</figcaption></figure>`).join("");
+  const bilder = p.bilder.map(([f, t]) => `<figure><a href="media/${f}?v=26"><img src="media/${f}?v=26" alt="${t}" class="${bildklass(f)}" loading="lazy"></a><figcaption>${t}</figcaption></figure>`).join("");
   sida.innerHTML = `
   <header class="phuvud" style="--f:${p.farg};--t:${p.text}"><div class="inre">${topp}
     <nav class="vaxla" aria-label="Other projects">${pil(forra, "Previous", -1)}${pil(nasta, "Next", 1)}</nav>
@@ -77,5 +77,5 @@ if (!p) {
     v.addEventListener("play", visa); v.addEventListener("pause", visa);
     b.addEventListener("click", () => { if (v.paused) { delete v.dataset.stopp; v.play(); } else { v.dataset.stopp = 1; v.pause(); } });
   }
-  if (p.spel) document.body.append(Object.assign(document.createElement("script"), { src: "rymden.js?v=25" }));
+  if (p.spel) document.body.append(Object.assign(document.createElement("script"), { src: "rymden.js?v=26" }));
 }

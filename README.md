@@ -9,4 +9,4 @@ The site at https://badwolfpup.github.io/. Plain HTML, CSS and JavaScript with n
 
 The pictures from the course admin system only show made-up people.
 
-**After a change:** raise the number in `?v=25` everywhere it appears (`index.html`, `project.html`, `delat.js`, `project.js`, `hero.js`). Otherwise returning visitors can be shown the old files for a while.
+**After a change:** raise the number in `?v=26` everywhere it appears (`index.html`, `project.html`, `delat.js`, `project.js`, `hero.js`). Otherwise returning visitors can be shown the old files for a while.
